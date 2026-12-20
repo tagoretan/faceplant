@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./game-b0c662b54542.css">
+<link rel="stylesheet" href="./game-461d1e52eb68.css">
 </head>
 <body data-mode="menu">
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -155,6 +155,15 @@
         <button id="stanceHome" title="切换单板站姿"><span id="stanceLabel"></span><svg><use href="#swap"/></svg></button>
       </div>
       <div class="tear"></div>
+      <button id="firstSlide" hidden aria-keyshortcuts="T">
+        <svg class="art" viewBox="0 0 46 48" aria-hidden="true">
+          <path d="M4 39Q38 43 22 35Q8 28 34 26" fill="none" stroke="#a6eaff" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 5"/>
+          <path d="M33 26 38 4" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <path d="M37 5 34 19 10 9Z" fill="#d7ff39"/>
+        </svg>
+        <span><strong>第一次滑？先试一小段</strong><small>跟着提示穿过旗门，随时可退出</small></span>
+        <b>去试滑 <kbd>T</kbd><svg><use href="#fast"/></svg></b>
+      </button>
       <div class="launchRow">
         <button id="start"><span id="launch"></span><kbd>ENTER</kbd><svg><use href="#fast"/></svg></button>
         <button id="schoolOpen">新手试滑</button>
@@ -185,6 +194,13 @@
       <div class="schoolUnits">
         <button data-unit="0">转向</button><button data-unit="1">减速</button>
         <button data-unit="2">吸震</button><button data-unit="3">绕障</button>
+        <button data-unit="4">雪质</button>
+      </div>
+      <div id="snowChoices" role="group" aria-label="选择练习雪面" hidden>
+        <button data-snow="packed">压雪</button>
+        <button data-snow="ice">冰面</button>
+        <button data-snow="powder">深粉雪</button>
+        <button data-snow="heap">堆积雪</button>
       </div>
     </div>
     <div class="schoolNote" role="status">
@@ -436,7 +452,7 @@
   </div>
 </div>
 <div id="loading">正在给雪道铺软垫…</div>
-<script src="./game-fcf1c6f00ea4.js"></script></body></html>
+<script src="./game-cd1e5a386dee.js"></script></body></html>
 
 <!--
 Google Inc.
