@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#102439"><title>滑雪全靠脸 · FACEPLANT</title>
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+<meta name="description" content="雪板负责滑，脸负责刹。挑战北脊野雪道和室内训练场，手机触屏或电脑键盘都能玩。">
+<link rel="canonical" href="https://tagoretan.github.io/faceplant/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="滑雪全靠脸 · FACEPLANT">
+<meta property="og:description" content="雪板负责滑，脸负责刹。挑战北脊野雪道和室内训练场，手机触屏或电脑键盘都能玩。">
+<meta property="og:url" content="https://tagoretan.github.io/faceplant/">
+<meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
+<meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./game-b0c662b54542.css">
+</head>
+<body data-mode="menu">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z M16 8q4 4 0 8 M19 5q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z M16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 18v.5" stroke-width="2.6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></symbol>
+<symbol id="fast" viewBox="0 0 32 24"><path d="M2 3l9 9-9 9m13-18 9 9-9 9" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0V3Zm0 2H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-4 1h8"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><rect x="4" y="2" width="17" height="20" rx="3"/><path d="M2 7h4M2 12h4M2 17h4M10 9l3-3 4 4-3 3-4-4ZM10 17h7"/></symbol>
+<symbol id="manualIcon" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" stroke-linejoin="round"/></symbol>
+<symbol id="tuneIcon" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h9m6 0h3" stroke-linecap="round"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+<symbol id="keysIcon" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15.5h8"/></symbol>
+<symbol id="snowIcon" viewBox="0 0 24 24"><path d="M2 19 11 4l5 8 2-3 5 10ZM6 12l3 1 2-2 2 2 2-1" stroke-linejoin="round"/></symbol>
+<symbol id="returnIcon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="3.5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+<symbol id="edges" viewBox="0 0 32 32"><path d="M8 11l-5 5 5 5m16-10 5 5-5 5" stroke-width="3"/><rect x="12.5" y="4" width="7" height="24" rx="3.5" transform="rotate(14 16 16)" fill="currentColor" stroke="none"/></symbol>
+<symbol id="stanceIcon" viewBox="0 0 32 32"><g fill="currentColor" stroke="none" transform="rotate(-12 9 16)"><path d="M5 19c0-3-2-5-1-10 1-5 7-6 9-1q2 5-1 11Z"/><path d="M5 21h7v3a3.5 3.5 0 0 1-7 0Z"/></g><g fill="currentColor" stroke="none" transform="rotate(12 23 16)"><path d="M27 19c0-3 2-5 1-10-1-5-7-6-9-1q-2 5 1 11Z"/><path d="M27 21h-7v3a3.5 3.5 0 0 0 7 0Z"/></g></symbol>
+<symbol id="jumpIcon" viewBox="0 0 32 32"><path d="M16 22V4M7 13l9-9 9 9" stroke-width="4"/><path d="M3 25q0 3 5 3h16q5 0 5-3" stroke-width="2.8"/></symbol>
+<symbol id="tuckIcon" viewBox="0 0 36 32"><circle cx="25" cy="6" r="4.5" fill="currentColor" stroke="none"/><path d="m9 15 9-6 5 7 7-1M18 24l5-4-14-5" stroke-width="4.4"/><path d="M3 26q0 3 5 3h20q5 0 5-3" stroke-width="2.8"/></symbol>
+<symbol id="stamp-catch" viewBox="0 0 48 48">
+  <path fill="#fff" d="M7 30C1 6 40 0 40 25l-2 11H10Z"/>
+  <path fill="#46cef3" d="M7 22q17-6 34 0v9q-6 11-17 1-9 9-17 0Z"/>
+  <path d="m15 26-3 4m9-5-3 4M6 14l-3-3m14-5V3m19 6 5-5M4 39h40"/>
+</symbol>
+<symbol id="stamp-washout" viewBox="0 0 48 48">
+  <path fill="#5ddcf8" d="m2 30 15-10 28 7-16 12Z"/>
+  <path fill="#ff622c" d="M5 16q0-5 7-4l27 3q12 2 4 10-3 2-9 1l-23-3q-7-1-6-7Z"/>
+  <path d="m13 14-3 8m10-7-4 8m21-6-4 8M7 36l11 3m-5 3 6 2"/>
+</symbol>
+<symbol id="stamp-dive" viewBox="0 0 48 48">
+  <path fill="#ff6337" d="M18 35 12 12Q12 1 23 4q4 1 5 6l6 24Z"/>
+  <path d="m14 16 14-7m-12 13 13-7"/>
+  <path fill="#e5fcff" d="M8 41q-11-6 0-12 0-9 11-3 7-12 14-1 10-4 9 7 7 8-4 9Z"/>
+  <path d="M8 20 4 17m31-2 5-5M17 35l7-3"/>
+</symbol>
+<symbol id="stamp-compression" viewBox="0 0 48 48">
+  <rect x="12" y="4" width="24" height="40" rx="6" fill="#7edba5"/>
+  <path fill="#fff" d="M16 10h16v22H16Z"/><path d="M21 38h6M6 13q-6 8 0 16m36-16q6 8 0 16m-19-15-3 7h7l-3 6"/>
+</symbol>
+<symbol id="stamp-landing" viewBox="0 0 48 48">
+  <path fill="#fc6333" d="M16 25 10 6l11 7 7-11 2 15 12-5-7 14Z"/>
+  <path fill="#fff" d="M5 25q17 6 38 0l-5 10H11Z"/>
+  <path d="m5 40 9-1m3 4h13m5-4 8 1M9 17l-6-2"/>
+</symbol>
+<symbol id="stamp-pile" viewBox="0 0 48 48">
+  <path fill="#ff8d37" d="M14 6h15l1 17 11 5q5 5 0 10H11L8 25Z"/>
+  <path fill="#fff" d="M10 33h33v7H10Zm2-21h17v6H12Z"/>
+  <path d="m33 25-5 4m-1-7-5 3M3 10l3 2M2 18h3"/>
+</symbol>
+<symbol id="stamp-edge" viewBox="0 0 48 48">
+  <path fill="#ff6324" d="m12 5 29 6-24 15Z"/><path d="m11 4 8 37M7 43q5-7 22-5m-5-20 2-5M35 31l5-1"/>
+</symbol>
+<symbol id="stamp-potato" viewBox="0 0 48 48">
+  <circle fill="#ed9d34" cx="11" cy="12" r="7"/><circle fill="#ed9d34" cx="37" cy="12" r="7"/>
+  <path fill="#ffb544" d="M7 27Q5 7 25 7q17 0 17 20 0 15-17 15T7 27Z"/>
+  <path fill="#74e8ff" d="M5 18q19-4 38 0v8q-6 10-19 1-11 9-19 0Z"/>
+  <path d="M21 34q3 3 7 0m-12-13-3 4m23-4-3 4"/>
+</symbol>
+<symbol id="stamp-leaf" viewBox="0 0 48 48">
+  <path fill="#ef7939" d="M8 33Q7 12 35 5q8 24-20 28Zm14 5q8-22 21-17-2 21-21 17Z"/>
+  <path d="m4 41 21-24m-9 9V16m9 9-8 1m4 13 11-8"/>
+</symbol>
+<symbol id="stamp-torpedo" viewBox="0 0 48 48">
+  <path fill="#ff6227" d="M18 18 6 12l3 13-3 12 13-6q15 10 25-6Q33 8 18 18Z"/>
+  <path fill="#50d7ef" d="M22 15q3-9 10-8l6 9Z"/>
+  <circle cx="33" cy="23" r="2" fill="#13283c"/>
+  <path d="M16 20v9m9-9q-4 6 0 10M2 7h15m-5 34h16"/>
+</symbol>
+</defs></svg>
+<canvas id="world"></canvas><div class="vignette"></div>
+<div id="home">
+  <div class="brand"><svg viewBox="-55 -29 110 54"><path fill="currentColor" d="M-55 21L-13 -24L-5 -14L-36 21Z M-27 21L10 -27L53 21H26L9 0L-7 21Z"/><path fill="#ff561b" d="M2 21L10 10L19 21Z"/></svg><i>FACE<span>PLANT</span></i></div>
+  <main>
+    <div class="masthead">
+      <h1>滑雪全靠<span>脸</span></h1>
+      <svg class="mascot" viewBox="0 0 154 142" aria-hidden="true">
+        <g stroke="#fffdf1" stroke-width="13" stroke-linejoin="round"><path fill="#fffdf1" d="M21 68 12 50 28 42 54 55 70 16 88 16 84 51 104 42 127 40 137 62 115 75 119 105 98 124 56 127 31 110Z"/></g>
+        <g stroke="#102637" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="#162f44" d="m65 72-15-9 6-18-25-9-5 23 13 16-12 8q-17-12-22 1t19 17l20-8 53-26q21 7 38-10l-10-17-20 10-24-6-1-21-22-1Z"/>
+          <path fill="#ff682e" d="M30 86q-5-26 22-43l6-18 28 3 2 20 22 3 4 14-26 10-33 19Z"/>
+          <path stroke="#fff5da" d="M50 59q12 13 30 14M93 51l5 18"/>
+          <path fill="#ffcb32" d="M16 27Q1 18 12 9q8-6 25-2l71 14q17 4 13 16t-25 8Z"/>
+          <path d="m34 10-9 17m18-15-8 17m66-4-9 16m19-13-7 15" stroke-width="4"/>
+          <path fill="#fffaf0" d="M37 88q-5-18 12-26l42-1q29 5 28 32l-4 14q-11 22-39 20-39 1-39-39Z"/>
+          <path fill="#25354e" d="m32 82 12-13 30-1 9 7q18-8 32 0l6 14-8 12-66 3Z"/>
+          <path fill="#54d9f7" d="M49 75q9-8 19 1l7 6 10-3 22-7q11-1 13 10l-2 9q-3 7-27 8l-37 1q-13 0-13-10Z"/>
+          <path stroke="#fff" stroke-width="4" d="m83 87-5 6m16-10-7 9"/>
+          <path stroke-width="3" d="m62 111 9 4m7-4 9 2"/>
+          <path fill="#ffcb32" d="m125 107 17-18-4 17 12 1-22 13 2-10Z"/>
+          <path d="m18 112-10 6m20 1-1 10m10-6 5 7"/>
+        </g>
+      </svg>
+      <span class="dedication"><span class="ridgeOnly">雪板负责滑，脸负责刹</span><span class="hallOnly">我刹住了，后面那位没刹住</span></span>
+    </div>
+    <div class="pass">
+      <div class="tickets" role="group" aria-label="选择雪道">
+        <button id="ridge" aria-pressed="true">
+          <svg class="art" viewBox="0 0 220 110" preserveAspectRatio="none" aria-hidden="true">
+            <g id="ridgeScene">
+            <circle cx="175" cy="38" r="20" fill="#ffac42"/>
+            <path fill="#729bbb" d="M45 110 110 49 132 65 164 27 220 82V110"/>
+            <path fill="#e8f7ff" d="m111 48-23 22 20-9 7 9 7-6 11 2Zm53-21-30 36 21-11 6 6 7-8 20 13Z"/>
+            <path fill="#396884" d="m161 58-35 45-31 7H220V93l-20-21-9 10-15-22-9 11Z"/>
+            <path fill="#badeee" d="M220 87q-85-12-149 23h149"/>
+            <path fill="#17344b" d="m205 32-13 35h6l-13 24h16v11h7V91h12V80l-10-13h7Zm-21 35-10 19h4l-8 13h11v6h4v-6h9l-7-14h4Z"/>
+            </g>
+          </svg>
+          <span class="discipline">单人速降</span><strong>北脊野雪道</strong>
+          <small id="ridgeLength"></small><i><svg><use href="#check"/></svg></i>
+        </button>
+        <button id="indoor" aria-pressed="false">
+          <svg class="art" viewBox="0 0 220 110" preserveAspectRatio="none" aria-hidden="true">
+            <g id="indoorScene">
+            <path fill="#95bccd" d="M101 110V94l97-71 22 12v75"/>
+            <path fill="#357584" d="M108 110V97l92-58 20 12v59"/>
+            <path fill="#72dccc" d="M117 99 200 47v49Z"/>
+            <path fill="none" stroke="#25516b" stroke-width="4" d="m103 99 98-63 23 15m-34 1v43m-15-38v38m-14-31v36m-13-29v29m-11-21v25m-11-17v17"/>
+            <path fill="#fff" d="M80 110q87-17 140-45v45"/>
+            <path fill="#89bad5" d="M115 110q79-11 105-40v40"/>
+            <path fill="#ff6526" d="m186 80 27-15-5 13 5 5-27 11Z"/>
+            <path fill="#1a455a" d="M184 75h4v31h-4z"/>
+            </g>
+          </svg>
+          <span class="discipline">人群障碍</span><strong>室内训练场</strong>
+          <small id="indoorLength"></small><i><svg><use href="#check"/></svg></i>
+        </button>
+      </div>
+      <div class="choices">
+        <div class="modes" role="group" aria-label="操作模式">
+          <button id="simpleMode" aria-pressed="true">简化版</button>
+          <button id="realMode" aria-pressed="false">写实版</button>
+        </div>
+        <button id="assistHome" aria-pressed="true" title="黄条准备，变绿时轻点收腿或推挡 (G)">滑行辅助<i class="assistSwitch"></i></button>
+        <button id="stanceHome" title="切换单板站姿"><span id="stanceLabel"></span><svg><use href="#swap"/></svg></button>
+      </div>
+      <div class="tear"></div>
+      <div class="launchRow">
+        <button id="start"><span id="launch"></span><kbd>ENTER</kbd><svg><use href="#fast"/></svg></button>
+        <button id="schoolOpen">新手试滑</button>
+        <button id="bowl" class="ridgeOnly realOnly" title="从冰碗谷 526 米处开始练习，不计全程纪录">连弯练习 <kbd>B</kbd></button>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <span class="compactHelp"><kbd>H</kbd> 操作指南</span>
+    <div class="guide simpleOnly"><span><kbd>A</kbd><kbd>D</kbd>换刃</span><span><kbd>Shift</kbd>缓换</span><span><kbd>Q</kbd><kbd>E</kbd>朝向</span><span><kbd>W</kbd>压弯</span><span><kbd>S</kbd>搓雪</span><span><kbd>Ctrl</kbd>下蹲</span><span><kbd>空格</kbd>起跳</span></div>
+    <div class="guide realOnly"><span><kbd>A</kbd><kbd>D</kbd>左右脚</span><span><kbd>W</kbd>脚尖刃</span><span><kbd>S</kbd>脚跟刃</span><span><kbd>Q</kbd><kbd>E</kbd>拧板</span><span><kbd>Shift</kbd>缓移</span><span><kbd>Ctrl</kbd>下蹲</span><span><kbd>空格</kbd>起跳</span></div>
+    <div class="guide"><span><kbd>左键</kbd>伸手</span></div>
+    <div class="record"><svg><use href="#cup"/></svg>最高分 <b id="record">0</b></div>
+  </footer>
+</div>
+<div id="school" hidden>
+  <section class="schoolCard" role="dialog" aria-modal="true" aria-labelledby="schoolTitle">
+    <div class="schoolHead">
+      <div><span id="schoolTag"></span><h2 id="schoolTitle"></h2></div>
+      <button id="schoolBack">回起点</button>
+    </div>
+    <div id="schoolOptions">
+      <div class="schoolModes">
+        <button id="schoolSimple"><strong>简化版</strong><small>直接转向 · 轻松上手</small></button>
+        <button id="schoolReal"><strong>写实版</strong><small>压刃转弯 · 横板减速</small></button>
+      </div>
+      <div class="schoolSelect">从哪一项开始练？</div>
+      <div class="schoolUnits">
+        <button data-unit="0">转向</button><button data-unit="1">减速</button>
+        <button data-unit="2">吸震</button><button data-unit="3">绕障</button>
+      </div>
+    </div>
+    <div class="schoolNote" role="status">
+      <strong id="schoolFocus"></strong><div id="schoolTip"></div>
+    </div>
+    <div id="schoolNext" hidden></div>
+    <p class="schoolReturn">随时从「起点 → 新手试滑」回来，换模式或单练一项。</p>
+    <div class="schoolActions">
+      <button id="schoolGo"></button>
+      <button id="schoolAgain">重练本段</button>
+      <button id="schoolCatalog">换模式 / 选课</button>
+      <button id="schoolSkip">跳过教学</button>
+    </div>
+  </section>
+</div>
+<div id="hud" hidden>
+  <button id="leaveLesson" hidden>退出试滑</button>
+  <div class="track"><div><span id="section"></span><span><b id="distance">0</b> / <span id="total"></span> m</span></div><div class="progress"><i id="fill"></i></div>
+    <button class="snowReadout" id="snowView" title="切换雪痕俯视镜头 (C)" aria-pressed="false"><b id="snowName"></b><span>厚 <b id="snowDepth"></b></span><span>硬度 <b id="snowHard"></b></span><span>粉度 <b id="snowPowder"></b></span><b id="snowNext"></b><span class="viewKey">C 俯视</span></button>
+  </div>
+  <div class="points"><b id="points">0</b><small>得分</small><div id="streak"></div></div>
+  <div class="speed"><b id="speed">0</b> KM/H<div><i id="speedfill"></i></div><span id="heading">滑向 0°</span><span id="pace"></span></div>
+  <div id="pop"></div><div id="incoming" hidden></div>
+  <div id="flow" hidden><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 21C35 15 -7 9 24 3M8 22C41 16 -1 10 30 4"/></svg><svg class="flexIcon" aria-hidden="true"><use href="#tuckIcon"/></svg><span id="flowText"></span><b id="flowCount"></b><i id="switchFill"></i></div>
+  <div class="balance">
+    <div class="status"><strong id="state">平板</strong><span id="feel"></span><button class="simpleOnly" id="stanceRace" title="切换朝向 (Q / E)">面朝左 ⇄</button><span class="realOnly" id="lead"></span></div>
+    <div id="feet" class="realOnly">
+      <span>左脚 <b id="leftShare"></b></span>
+      <div class="boot" id="leftBoot"><i></i><i></i></div>
+      <div class="azimuth"><i id="boardDir"></i><b id="boardAngle"></b></div>
+      <div class="boot" id="rightBoot"><i></i><i></i></div>
+      <span><b id="rightShare"></b> 右脚</span>
+    </div>
+    <div id="angle" role="slider" aria-label="拖动调整刃角" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div class="foot">立刃<div><i id="tilt"></i></div><b id="degrees"></b></div>
+      <div class="foot">刃压<div id="pressureTrack"><em id="pressure"></em></div><b id="loadPct"></b></div>
+    </div>
+    <div class="foot" id="reserve">缓冲<div id="travelTrack"><em id="travelFill"></em></div><b id="travelPct"></b></div>
+  </div>
+  <div id="deck" class="phone" aria-label="滑行触控">
+    <div class="zone" data-pad="steer" role="group" aria-label="滑动控制重心">
+      <div class="pad">
+        <span data-way="up"><i class="simpleOnly">压弯</i><i class="realOnly">脚尖</i></span>
+        <span data-way="left"><i class="simpleOnly">左转</i><i class="realOnly">左脚</i></span>
+        <span data-way="right"><i class="simpleOnly">右转</i><i class="realOnly">右脚</i></span>
+        <span data-way="down"><i class="simpleOnly">刹车</i><i class="realOnly">脚跟</i></span>
+        <b class="puck"><svg class="simpleOnly"><use href="#edges"/></svg><svg class="realOnly"><use href="#stanceIcon"/></svg></b>
+        <output></output>
+      </div>
+    </div>
+    <div class="zone realOnly" data-pad="action" role="group" aria-label="轻点圆心起跳，左右拧板、上推蹬压、下拉下蹲">
+      <div class="pad">
+        <span data-way="up">蹬压</span><span data-way="left">左拧</span>
+        <span data-way="right">右拧</span><span data-way="down">下蹲</span>
+        <b class="puck jumpCentre">跳</b>
+        <output></output>
+      </div>
+    </div>
+    <div class="simpleOnly moves">
+      <button class="zone" data-pad="jump"><span><svg><use href="#jumpIcon"/></svg>起跳</span></button>
+      <button class="zone" data-pad="flex" aria-label="下蹲，短按吸震，长按保持低姿">
+        <span class="tuck"><svg><use href="#tuckIcon"/></svg>下蹲</span>
+      </button>
+    </div>
+  </div>
+</div>
+<nav>
+  <button id="album"><svg><use href="#book"/></svg>摔跤图鉴 <b id="count"></b></button>
+  <button class="icon" id="audio" title="声音开关 (M)" aria-label="声音开关"><svg><use href="#sound"/></svg></button>
+  <button class="icon" id="how" title="操作指南 (H)" aria-label="操作指南"><svg><use href="#help"/></svg></button>
+  <button class="icon" id="full" title="全屏 (F)" aria-label="全屏"><svg><use href="#screen"/></svg></button>
+  <button class="icon" id="stop" hidden title="暂停 (Esc)" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+</nav>
+<div id="wipeout" hidden>
+  <div id="repeat" hidden>● 慢动作回放</div><div id="slam"><b id="joke"></b><span id="flight"></span><span id="earned" hidden><svg class="stamp"><use id="stampArt"/></svg><span id="stampName"></span></span></div>
+</div>
+<div id="retrieve" hidden>
+  <div class="retry">
+    <div id="condition">
+      <div id="why" class="fallLesson" role="status" aria-atomic="true">
+        <div><i class="stripes"></i><strong class="fallReason"></strong><span class="fallDetails"></span></div>
+        <div class="fallTip"></div>
+      </div>
+      <div class="returnLine"><span id="returnStatus"></span><strong id="damage"></strong><span id="reviewHint"><span class="desktopHelp">Esc </span>暂停看回顾</span></div>
+    </div>
+    <div class="replayActions">
+      <button class="hot" id="continueRide"><span id="rideAction">快速上板</span><kbd>ENTER</kbd></button>
+      <button class="replay" id="replay">慢动作回放 <kbd>V</kbd></button>
+    </div>
+  </div>
+</div>
+<div id="shade" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="title">
+    <header id="dialogHead">
+      <svg id="pauseScene" class="art" viewBox="0 0 220 110" aria-hidden="true">
+        <use class="ridgeOnly" href="#ridgeScene"/><use class="hallOnly" href="#indoorScene"/>
+      </svg>
+      <div class="eyebrow"><b class="stripes"></b><span id="kicker"></span></div>
+      <h2 id="title"></h2>
+    </header>
+    <ol id="pages" hidden></ol>
+    <header id="toolBar" hidden>
+      <button id="toolBack"><svg aria-hidden="true"><use href="#returnIcon"/></svg>返回</button>
+      <h2 id="toolTitle"></h2>
+      <button id="toolSettings" aria-label="操控设置"><svg aria-hidden="true"><use href="#tuneIcon"/></svg>设置</button>
+    </header>
+    <div id="guideTabs" role="tablist" aria-label="操作指南" hidden>
+      <button role="tab" id="controlTab" aria-controls="controlPage" aria-selected="true">
+        <svg class="desktopHelp" aria-hidden="true"><use href="#keysIcon"/></svg>
+        <span class="desktopHelp">按键操作</span>
+        <svg class="phone" aria-hidden="true"><use href="#edges"/></svg>
+        <span class="phone">触屏操作</span>
+      </button>
+      <button role="tab" id="snowTab" aria-controls="snowPage" aria-selected="false" tabindex="-1">
+        <svg aria-hidden="true"><use href="#snowIcon"/></svg>雪地应对
+      </button>
+    </div>
+    <div id="guidePages" hidden>
+    <section id="controlPage" role="tabpanel" aria-labelledby="controlTab" tabindex="0">
+      <div class="phone" id="touchGuide">
+        <div class="practice">
+          <div id="tryPads"></div>
+          <small>在这里试滑，也可以直接按住方向文字</small>
+        </div>
+        <div class="gestures">
+          <div class="simpleOnly"><strong>方向盘</strong>左右转弯，上推压弯，下拉刹车。推得越远，弯越急。</div>
+          <div class="simpleOnly"><strong>下蹲</strong>短按收腿吸震，长按保持低姿。松开约半秒恢复缓冲。</div>
+          <div class="simpleOnly"><strong>起跳</strong>点一下就跳，落地后可以再跳。</div>
+          <div class="realOnly"><strong>双脚盘</strong>上推压脚尖，下拉压脚跟。左右移重。</div>
+          <div class="realOnly"><strong>转板盘</strong>左右拧板，上推蹬压，下拉蹲低吸震。</div>
+          <div class="realOnly"><strong>起跳</strong>轻点转板盘中央的「跳」。拖动后松手不会跳。</div>
+          <div class="realOnly"><strong>横板刹停</strong>低速向<span id="stopDir"></span>拧半秒，松开后下拉双脚盘。</div>
+          <div><strong>点按</strong>点雪面伸手，点雪况切换俯视。</div>
+          <div><strong>摔倒后</strong>点「快速上板」加速回板并自动上板，也可等到板边点「上板继续」。</div>
+        </div>
+      </div>
+      <div class="desktopHelp">
+        <div class="keyList">
+          <div class="simpleOnly"><span><kbd>A</kbd><kbd>D</kbd></span><strong>左右换刃</strong>轻点修线，按住转大弯</div>
+          <div class="simpleOnly"><span><kbd>W</kbd><kbd>S</kbd></span><strong>压弯 / 刹车</strong>按 W 收紧弯线，按 S 搓雪减速</div>
+          <div class="simpleOnly"><span><kbd>Q</kbd><kbd>E</kbd></span><strong>切换朝向</strong>面朝左或右，转向键保持不变</div>
+          <div class="realOnly"><span><kbd>W</kbd><kbd>S</kbd></span><strong>脚尖 / 脚跟</strong>交替压刃走弧线，松开放平</div>
+          <div class="realOnly"><span><kbd>A</kbd><kbd>D</kbd></span><strong>左右移重</strong>压左脚或右脚，同时按下蹬压</div>
+          <div class="realOnly"><span><kbd>Q</kbd><kbd>E</kbd></span><strong>左右拧板</strong>轻点修弯，低速平板长按约一秒换脚</div>
+          <div><span><kbd>Shift</kbd></span><strong>缓移</strong><span>按住放慢翻刃<span class="realOnly">和移重</span>速度</span></div>
+          <div><span><kbd>Ctrl</kbd></span><strong>下蹲</strong>短按吸震，长按保持低姿，松开约半秒恢复缓冲</div>
+          <div><span><kbd>空格</kbd></span><strong>起跳</strong>按下就跳，落地后再按。蹲着也能跳</div>
+          <div><span><kbd>左键</kbd><kbd>X</kbd></span><strong>伸手</strong><span class="ridgeOnly">压低重心入弯时，手套可以划过雪面</span><span class="hallOnly">快撞上学员时伸手，借力避让</span></div>
+        </div>
+        <div class="shortcuts">
+          <span><kbd>C</kbd>俯视</span><span><kbd>V</kbd>回放</span><span><kbd>R</kbd>重来</span><span><kbd>Esc</kbd>暂停看摔因</span>
+          <span id="assistKey"><kbd>G</kbd>滑行辅助</span><span><kbd>Enter</kbd>出发 / 快速上板</span>
+        </div>
+        <div class="coach"><strong>蹲着转向</strong>方向键也能代替 WASD。下蹲时用 ↑ 代替 W，避免 Ctrl + W 关闭浏览器标签页。</div>
+        <div class="coach realOnly"><strong>横板刹停</strong>低速直滑时按 <b id="stopKey"></b> 约半秒，板身快横过来时松开，再按住 S。</div>
+        <div class="coach simpleOnly"><strong>微调弯度</strong>也可以左右拖动下方的立刃条，离中心越远，立刃角度越大。</div>
+      </div>
+      <div class="coach ridgeOnly"><strong>转弯控速</strong>平整路段可以直冲。看到堆雪或起伏，提前走 S 弯。滑向越横，减速越明显。冰面轻压刃。</div>
+      <div class="coach ridgeOnly realOnly"><strong>连弯练习</strong><span class="desktopHelp">在起点按 B 进入冰碗谷。</span>沿浅青色雪槽滑，提示变绿就换刃。</div>
+      <div class="coach hallOnly"><strong>避让学员</strong>从横滑学员身后绕过。看到「正后方来人」就转向让开，推挡只能用在前方。</div>
+    </section>
+    <section id="snowPage" role="tabpanel" aria-labelledby="snowTab" tabindex="0" aria-hidden="true" inert>
+      <ul class="snowList">
+        <li>
+          <svg class="art" viewBox="0 0 96 64" aria-hidden="true">
+            <path fill="#80b4d0" d="M0 0h96v64H0z"/>
+            <path fill="#d4ecf5" d="M0 19 26 4l13 7L57 1l39 16v47H0z"/>
+            <path fill="#fff" d="m0 19 26-15 13 7-13-3-5 6-5-1Zm39-8L57 1l39 16-27-7-6 4-6-9Z"/>
+            <path fill="#9fc7df" d="M0 22q45-8 96-7v49H0z"/>
+            <path fill="#f8feff" d="M0 25l48-7L0 29Zm0 10 55-17L0 42Zm0 17 61-34L0 62Zm14 12 53-46-38 46Zm33 0 27-46L61 64Zm34 0V18l14 46Z"/>
+          </svg>
+          <div><strong>压雪 / 硬雪</strong><span class="simpleOnly">轻点转向修线。先松手，等板头对准滑行方向再换刃。</span><span class="realOnly">双脚均匀承重，交替压脚尖和脚跟。短压领滑脚可以收紧弯线。</span></div>
+        </li>
+        <li>
+          <svg class="art" viewBox="0 0 96 64" aria-hidden="true">
+            <path fill="#398dbc" d="M0 0h96v64H0z"/>
+            <path fill="#84daf5" d="M0 0h96L29 51 0 33zM43 64l53-35v25z"/>
+            <path fill="#54badf" d="M0 0h65L0 37zm8 64 54-41 9 25-8 16Z"/>
+            <path fill="#c7f6ff" d="m0 40 55-27-15 12 36-8L0 52zm21 24L96 9v8zM0 0h42L0 12Z"/>
+            <path fill="white" d="m70 6 2 9 9 2-9 2-2 9-2-9-9-2 9-2Zm11 26 2 5 5 1-5 1-2 6-1-6-6-1 6-1Z"/>
+          </svg>
+          <div><strong>冰面 / 薄粉覆冰</strong>提前减速，转弯时轻压刃。板尾外滑就松刃，稳住再转。</div>
+        </li>
+        <li>
+          <svg class="art" viewBox="0 0 96 64" aria-hidden="true">
+            <path fill="#79bde4" d="M0 0h96v64H0z"/>
+            <path fill="#d4eeff" d="M0 26q13-11 22-4 8-17 25-7 16-8 25 4 12-4 24 3v42H0Z"/>
+            <path fill="white" d="M0 41q12-9 22-5 4-9 21-7 4-11 24-5 12-11 29-6v46H0Z"/>
+            <path fill="#b5dbf2" d="M0 53q29-14 53-30Q14 56 11 64H0Zm24 11q17-22 38-33L41 51l12-4-22 17Z"/>
+            <g fill="white"><circle cx="12" cy="14" r="3"/><circle cx="24" cy="7" r="1.5"/><circle cx="62" cy="10" r="3"/><circle cx="83" cy="6" r="2"/></g>
+          </svg>
+          <div><strong>松雪 / 深粉雪</strong>放平雪板，保留速度。<span class="simpleOnly">板头下沉时<span class="desktopHelp">松开 W</span><span class="phone">停止上推压弯</span>，让板头浮起来。</span><span class="realOnly">重心稍向后移，减轻领滑脚的压力。</span></div>
+        </li>
+        <li>
+          <svg class="art" viewBox="0 0 96 64" aria-hidden="true">
+            <path fill="#75a6bf" d="M0 0h96v64H0z"/>
+            <path fill="#dcf0fc" d="M0 14 12 7l27 9 16-9 41 5v52H0Z"/>
+            <path fill="#95bcd6" d="m0 27 17-5 26 10 23-16 30 5v43H0Z"/>
+            <path fill="#f5fcff" d="M0 48 23 33l13 2 19-10 27 10 14-9v38H0Z"/>
+            <path fill="#6497bb" d="m0 58 23-25-7 14 20-12-10 16 29-26 10 9-11-2-15 23 38-14 19 10v13H0Z"/>
+            <path fill="#d7edfe" d="m0 64 19-10 22 7 19-11 17-9-9 12 10 6 18-7v12Z"/>
+          </svg>
+          <div><strong>堆积雪</strong>减速绕过雪堆。来不及绕开时，在板头触雪前收腿吸震。</div>
+        </li>
+      </ul>
+      <div class="coach ridgeOnly"><strong>提前看雪</strong>顶部预报沿当前滑向测距。平顺直道按住下蹲可低姿减阻，入弯前松开约半秒，让蓝条回满。接近坑底或落地前再收腿吸震。</div>
+      <div class="coach hallOnly"><strong>室内训练场</strong>全程都是压雪。遇到人群先减速，给左右横滑的学员留出空间。</div>
+    </section>
+    </div>
+    <section id="fallHistory" aria-label="本趟摔倒记录" hidden>
+      <div class="historyHead">
+        <span>摔倒回顾</span><span id="fallNumber"></span>
+        <div id="browseFalls">
+          <button id="olderFall" aria-label="上一次摔倒"><svg aria-hidden="true"><use href="#returnIcon"/></svg></button>
+          <button id="newerFall" aria-label="下一次摔倒"><svg aria-hidden="true"><use href="#returnIcon"/></svg></button>
+        </div>
+      </div>
+      <div id="pastLesson" class="fallLesson" role="status" aria-atomic="true">
+        <div><i class="stripes"></i><strong class="fallReason"></strong><span class="fallDetails"></span></div>
+        <div class="fallTip"></div>
+      </div>
+    </section>
+    <div id="results" hidden></div>
+    <div id="settings">
+      <div id="touchPrefs" class="phone">
+        <button id="mirror" aria-pressed="false"><svg><use href="#swap"/></svg> 左右互换</button>
+        <button id="precision" aria-pressed="false">缓移</button>
+        <label for="stroke">滑动距离 <input type="range" id="stroke" min="28" max="54" step="2" value="40"><b id="strokeValue">40 px</b></label>
+      </div>
+      <button id="assistSetting" class="setting" aria-pressed="true">
+        <span>滑行辅助 <kbd class="desktopHelp">G</kbd>
+          <small class="ridgeOnly">黄条准备，变绿轻点收腿。缓冲充足时辅助吸震。</small>
+          <small class="hallOnly">黄条时准备，变绿时推挡前方的人。也可以提前绕开。</small>
+        </span><i class="assistSwitch"></i>
+      </button>
+      <button id="stance" class="setting">身体朝向 <strong></strong></button>
+      <label for="tempo" class="setting">翻刃速度 <input type="range" id="tempo" min="0" max="100" value="100"><b id="tempoValue"></b></label>
+      <label for="gain" class="setting">转向力度 <input type="range" id="gain" min="65" max="145" step="5" value="100"><b id="gainValue"></b></label>
+    </div>
+    <div class="actions" id="actions">
+      <button class="hot" id="primary"></button>
+      <div id="pauseOptions" hidden>
+        <button id="openGuide"><svg aria-hidden="true"><use href="#manualIcon"/></svg>操作指南</button>
+        <button id="openSettings"><svg aria-hidden="true"><use href="#tuneIcon"/></svg>操控设置</button>
+      </div>
+      <button class="plain" id="again" hidden>重练</button>
+      <button class="plain" id="back">返回起点</button>
+    </div>
+  </div>
+</div>
+<div id="loading">正在给雪道铺软垫…</div>
+<script src="./game-fcf1c6f00ea4.js"></script></body></html>
+
+<!--
+Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
