@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./game-461d1e52eb68.css">
+<link rel="stylesheet" href="./game-b340f431f0c2.css">
 </head>
 <body data-mode="menu">
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -202,10 +202,17 @@
         <button data-snow="powder">深粉雪</button>
         <button data-snow="heap">堆积雪</button>
       </div>
+      <button id="mixedSnow" data-snow="mixed" hidden>综合读雪　·　连续三种雪面，独立滑行 →</button>
+    </div>
+    <div id="snowCompare" hidden>
+      <div><span id="exampleName"></span><b id="exampleValue"></b></div>
+      <div id="playerRow"><span id="playerName"></span><b id="playerValue"></b></div>
     </div>
     <div class="schoolNote" role="status">
       <strong id="schoolFocus"></strong><div id="schoolTip"></div>
     </div>
+    <div id="snowReview" hidden></div>
+    <div id="snowDecide" hidden><button></button><button></button></div>
     <div id="schoolNext" hidden></div>
     <p class="schoolReturn">随时从「起点 → 新手试滑」回来，换模式或单练一项。</p>
     <div class="schoolActions">
@@ -218,8 +225,9 @@
 </div>
 <div id="hud" hidden>
   <button id="leaveLesson" hidden>退出试滑</button>
+  <button id="skipDemo" hidden>跳过演示  ›</button>
   <div class="track"><div><span id="section"></span><span><b id="distance">0</b> / <span id="total"></span> m</span></div><div class="progress"><i id="fill"></i></div>
-    <button class="snowReadout" id="snowView" title="切换雪痕俯视镜头 (C)" aria-pressed="false"><b id="snowName"></b><span>厚 <b id="snowDepth"></b></span><span>硬度 <b id="snowHard"></b></span><span>粉度 <b id="snowPowder"></b></span><b id="snowNext"></b><span class="viewKey">C 俯视</span></button>
+    <button class="snowReadout" id="snowView" title="切换雪痕俯视镜头 (C)" aria-pressed="false"><b id="snowName"></b><span>厚 <b id="snowDepth"></b></span><span>硬度 <b id="snowHard"></b></span><span>粉度 <b id="snowPowder"></b></span><b id="snowNext"></b><b id="snowAdvice"></b><span class="viewKey">C 俯视</span></button>
   </div>
   <div class="points"><b id="points">0</b><small>得分</small><div id="streak"></div></div>
   <div class="speed"><b id="speed">0</b> KM/H<div><i id="speedfill"></i></div><span id="heading">滑向 0°</span><span id="pace"></span></div>
@@ -452,7 +460,7 @@
   </div>
 </div>
 <div id="loading">正在给雪道铺软垫…</div>
-<script src="./game-cd1e5a386dee.js"></script></body></html>
+<script src="./game-126565aee813.js"></script></body></html>
 
 <!--
 Google Inc.
