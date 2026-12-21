@@ -14,12 +14,13 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./game-be71da64128a.css">
+<link rel="stylesheet" href="./game-ecad481564b0.css">
 </head>
 <body data-mode="menu">
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z M16 8q4 4 0 8 M19 5q7 7 0 14"/></symbol>
 <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z M16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="notes" viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
 <symbol id="screen" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
 <symbol id="help" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 18v.5" stroke-width="2.6"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></symbol>
@@ -301,6 +302,7 @@
   <section class="schoolCard" role="dialog" aria-modal="true" aria-labelledby="schoolTitle">
     <div class="schoolHead">
       <div><span id="schoolTag"></span><h2 id="schoolTitle"></h2></div>
+      <button data-mixer aria-label="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
       <button id="schoolBack">回起点</button>
     </div>
     <div id="schoolOptions">
@@ -395,6 +397,7 @@
 </div>
 <nav>
   <button id="album"><svg><use href="#book"/></svg>摔跤图鉴 <b id="count"></b></button>
+  <button class="icon" id="music" data-mixer title="声音设置" aria-label="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
   <button class="icon" id="audio" title="声音开关 (M)" aria-label="声音开关"><svg><use href="#sound"/></svg></button>
   <button class="icon" id="how" title="操作指南 (H)" aria-label="操作指南"><svg><use href="#help"/></svg></button>
   <button class="icon" id="full" title="全屏 (F)" aria-label="全屏"><svg><use href="#screen"/></svg></button>
@@ -559,6 +562,7 @@
     </button>
     <div id="results" hidden></div>
     <div id="settings">
+      <button class="setting" data-mixer aria-haspopup="dialog">声音设置 <strong>音乐与音效 ›</strong></button>
       <div id="touchPrefs" class="phone">
         <button id="mirror" aria-pressed="false"><svg><use href="#swap"/></svg> 左右互换</button>
         <button id="precision" aria-pressed="false">缓移</button>
@@ -580,12 +584,28 @@
       <div id="pauseOptions" hidden>
         <button id="openGuide"><svg aria-hidden="true"><use href="#manualIcon"/></svg>操作指南</button>
         <button id="openSettings"><svg aria-hidden="true"><use href="#tuneIcon"/></svg>操控设置</button>
+        <button data-mixer aria-label="声音设置" title="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
       </div>
       <button class="plain" id="again" hidden>重练</button>
       <button class="plain" id="back">返回起点</button>
     </div>
   </div>
 </div>
+<dialog id="mixer" aria-labelledby="mixTitle">
+  <header>
+    <div><h2 id="mixTitle">声音设置</h2><div id="trackName"><svg aria-hidden="true"><use href="#notes"/></svg><span></span></div></div>
+    <button id="closeMixer" aria-label="关闭声音设置" autofocus><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+  </header>
+  <div class="channel">
+    <button id="musicSwitch" aria-label="音乐开关"><svg><use href="#sound"/></svg></button>
+    <label for="musicLevel">音乐</label><input type="range" id="musicLevel" min="0" max="100"><b id="musicValue"></b>
+  </div>
+  <div class="channel">
+    <button id="effectsSwitch" aria-label="音效开关"><svg><use href="#sound"/></svg></button>
+    <label for="effectsLevel">音效</label><input type="range" id="effectsLevel" min="0" max="100"><b id="effectsValue"></b>
+  </div>
+  <button id="muteAll" aria-keyshortcuts="M"><svg><use href="#mute"/></svg><span>全部静音</span><kbd>M</kbd></button>
+</dialog>
 <dialog id="xray" aria-labelledby="xrayTitle">
   <header>
     <div><span class="xrCaption">雪场医务室　/　07 号选手</span><h2 id="xrayTitle">全身 X 光片</h2></div>
@@ -608,12 +628,13 @@
   <img id="shareImage" alt="">
   <p id="shareHint"></p>
   <div class="shareActions">
+    <button id="shareKeep" hidden>保存到相册</button>
     <button id="shareSend" hidden>分享图片</button>
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
 <div id="loading">正在给雪道铺软垫…</div>
-<script src="./game-6f828831ac35.js"></script></body></html>
+<script src="./game-7f740b59bcd9.js"></script></body></html>
 
 <!--
 Google Inc.
