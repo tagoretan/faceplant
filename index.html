@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./game-d302719084c6.css">
+<link rel="stylesheet" href="./game-a1d657945047.css">
 </head>
 <body data-mode="menu">
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -388,6 +388,7 @@
 </div>
 <div id="retrieve" hidden>
   <div id="express" role="status" hidden></div>
+  <button id="fastRescue" aria-keyshortcuts="Space" hidden>快进 <kbd>空格</kbd> »</button>
   <div class="retry" id="returnPanel">
     <div id="condition">
       <div id="why" class="fallLesson" role="status" aria-atomic="true">
@@ -445,7 +446,7 @@
           <div class="realOnly"><strong>起跳</strong>轻点转板盘中央的「跳」。拖动后松手不会跳。</div>
           <div class="realOnly"><strong>横板刹停</strong>低速向<span id="stopDir"></span>拧半秒，松开后下拉双脚盘。</div>
           <div><strong>点按</strong>点雪面伸手，点雪况切换俯视。</div>
-          <div><strong>摔倒后</strong>点「快速上板」加速回板并自动上板，也可等到板边点「上板继续」。</div>
+          <div><strong>摔倒后</strong>到板边点「上板继续」，也可提前点「快速上板」。重摔有机会自动获救，点「快进」加速。</div>
         </div>
       </div>
       <div class="desktopHelp">
@@ -463,7 +464,7 @@
         </div>
         <div class="shortcuts">
           <span><kbd>C</kbd>俯视</span><span><kbd>V</kbd>回放</span><span><kbd>R</kbd>重来</span><span><kbd>Esc</kbd>暂停看摔因</span>
-          <span id="assistKey"><kbd>G</kbd>滑行辅助</span><span><kbd>Enter</kbd>出发</span><span><kbd>空格</kbd>摔后快速上板</span>
+          <span id="assistKey"><kbd>G</kbd>滑行辅助</span><span><kbd>Enter</kbd>出发</span><span><kbd>空格</kbd>快速上板 / 救援快进</span>
         </div>
         <div class="coach"><strong>蹲着转向</strong>方向键也能代替 WASD。下蹲时用 ↑ 代替 W，避免 Ctrl + W 关闭浏览器标签页。</div>
         <div class="coach realOnly"><strong>横板刹停</strong>低速直滑时按 <b id="stopKey"></b> 约半秒，板身快横过来时松开，再按住 S。</div>
@@ -581,7 +582,7 @@
   </div>
 </dialog>
 <div id="loading">正在给雪道铺软垫…</div>
-<script src="./game-6e8f2e1c1d6c.js"></script></body></html>
+<script src="./game-4ce263905b35.js"></script></body></html>
 
 <!--
 Google Inc.
