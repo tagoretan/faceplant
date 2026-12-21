@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./game-0457667c24c0.css">
+<link rel="stylesheet" href="./game-44b15ae438bc.css">
 </head>
 <body data-mode="menu">
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -40,6 +40,22 @@
   <path fill="#213a55" d="M14 23h52l3 18-8 6H19l-8-6Z"/>
   <path fill="#3fd4ff" d="M17 27h46v12q-6 7-17 2l-6-4-6 4q-11 5-17-2Z"/>
   <path stroke="#fff" d="m30 30-6 7m12-7-3 3"/><path d="M35 12h10M36 50h8"/>
+</symbol>
+<symbol id="face-milk-frog" viewBox="0 0 80 70">
+  <path fill="#ffca3f" d="M20 64Q9 46 20 30C24 20 21 6 38 6Q54 5 57 23C62 37 73 49 61 64Z"/>
+  <path fill="#ffe6a5" stroke="none" d="M18 62q-4-18 13-24t20 24Z"/>
+  <g fill="#98be71" stroke="#71904f" stroke-width="1"><circle cx="25" cy="19" r="5.5"/><circle cx="44" cy="19" r="5.5"/></g>
+  <path stroke-width="6" d="M24 19h.1M43 19h.1"/>
+  <path d="M24 29h13M60 42q3 11-16 12" stroke-width="2"/>
+  <path stroke="#83512b" stroke-width="5" d="m45 53-5 1m5-4-5 1m-19 0-3-2m2 5-3-2"/>
+</symbol>
+<symbol id="die" viewBox="0 0 80 70">
+  <g transform="rotate(12 40 35)">
+    <rect x="15" y="10" rx="10" width="50" height="52" fill="#aac5d5"/>
+    <rect x="15" y="6" rx="10" width="50" height="50" fill="#fff"/>
+    <path stroke-width="7" d="M28 19h.1M52 19h.1M28 43h.1M52 43h.1"/>
+    <path stroke-width="8" stroke="#ff5019" d="M40 31h.1"/>
+  </g>
 </symbol>
 <symbol id="face-dragon" viewBox="0 0 80 70">
   <path fill="#ffbc32" d="m30 17 9-14 10 14"/>
@@ -234,7 +250,9 @@
   <div class="closet">
     <h2 id="wardrobeTitle">雪场<span>换装间</span></h2>
     <div class="costumes">
-      <div id="outfits" role="group" aria-label="试穿外观"></div>
+      <div id="outfits" role="group" aria-label="试穿外观">
+        <button id="shuffleOutfit"><svg class="portrait" aria-hidden="true"><use href="#die"/></svg>随机试穿</button>
+      </div>
       <div class="fitting" aria-live="polite"><strong id="outfitName"></strong><span id="outfitLine"></span></div>
       <div class="dressActions">
         <button id="cancelOutfit"><svg aria-hidden="true"><use href="#returnIcon"/></svg>返回</button>
@@ -533,7 +551,7 @@
   </div>
 </div>
 <div id="loading">正在给雪道铺软垫…</div>
-<script src="./game-19601b6f22da.js"></script></body></html>
+<script src="./game-75957a80565b.js"></script></body></html>
 
 <!--
 Google Inc.
