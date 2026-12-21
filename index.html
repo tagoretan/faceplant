@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./game-44b15ae438bc.css">
+<link rel="stylesheet" href="./game-d302719084c6.css">
 </head>
 <body data-mode="menu">
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -151,6 +151,15 @@
   <path fill="#50d7ef" d="M22 15q3-9 10-8l6 9Z"/>
   <circle cx="33" cy="23" r="2" fill="#13283c"/>
   <path d="M16 20v9m9-9q-4 6 0 10M2 7h15m-5 34h16"/>
+</symbol>
+<symbol id="stamp-flyingFinish" viewBox="0 0 48 48">
+  <path fill="white" d="M28 4h17v12H28Z"/>
+  <path stroke="none" fill="currentColor" d="M28 4h6v6h-6zm6 6h6v6h-6zm6-6h5v6h-5z"/>
+  <path d="M28 4v18m0 10v12M4 12h12M2 18h8M3 33h10"/>
+  <path fill="#ff612a" d="M7 26l11-7 13 6-4 9-11-6-7 3z"/>
+  <path d="m18 20-5-8m8 18-6 9-8 1m19-10 6 7 12-1" stroke-width="4"/>
+  <circle cx="36" cy="26" r="8" fill="white"/>
+  <path d="M35 26l9 1-4 5h-6z" fill="#41d9ff"/>
 </symbol>
 </defs></svg>
 <canvas id="world"></canvas><div class="vignette"></div>
@@ -374,10 +383,12 @@
   <button class="icon" id="stop" hidden title="暂停 (Esc)" aria-label="暂停"><svg><use href="#pause"/></svg></button>
 </nav>
 <div id="wipeout" hidden>
+  <canvas id="finishConfetti" aria-hidden="true" hidden></canvas>
   <div id="repeat" hidden>● 慢动作回放</div><div id="slam"><b id="joke"></b><span id="flight"></span><span id="earned" hidden><svg class="stamp"><use id="stampArt"/></svg><span id="stampName"></span></span></div>
 </div>
 <div id="retrieve" hidden>
-  <div class="retry">
+  <div id="express" role="status" hidden></div>
+  <div class="retry" id="returnPanel">
     <div id="condition">
       <div id="why" class="fallLesson" role="status" aria-atomic="true">
         <div><i class="stripes"></i><strong class="fallReason"></strong><span class="fallDetails"></span></div>
@@ -386,7 +397,7 @@
       <div class="returnLine"><span id="returnStatus"></span><strong id="damage"></strong><span id="reviewHint"><span class="desktopHelp">Esc </span>暂停看回顾</span></div>
     </div>
     <div class="replayActions">
-      <button class="hot" id="continueRide"><span id="rideAction">快速上板</span><kbd>ENTER</kbd></button>
+      <button class="hot" id="continueRide" aria-keyshortcuts="Space"><span id="rideAction">快速上板</span><kbd>空格</kbd></button>
       <button class="replay" id="replay">慢动作回放 <kbd>V</kbd></button>
     </div>
   </div>
@@ -399,6 +410,7 @@
       </svg>
       <div class="eyebrow"><b class="stripes"></b><span id="kicker"></span></div>
       <h2 id="title"></h2>
+      <div id="finishStamp" hidden><svg class="stamp" aria-hidden="true"><use href="#stamp-flyingFinish"/></svg>裁判只数人，没数板。</div>
     </header>
     <ol id="pages" hidden></ol>
     <header id="toolBar" hidden>
@@ -451,7 +463,7 @@
         </div>
         <div class="shortcuts">
           <span><kbd>C</kbd>俯视</span><span><kbd>V</kbd>回放</span><span><kbd>R</kbd>重来</span><span><kbd>Esc</kbd>暂停看摔因</span>
-          <span id="assistKey"><kbd>G</kbd>滑行辅助</span><span><kbd>Enter</kbd>出发 / 快速上板</span>
+          <span id="assistKey"><kbd>G</kbd>滑行辅助</span><span><kbd>Enter</kbd>出发</span><span><kbd>空格</kbd>摔后快速上板</span>
         </div>
         <div class="coach"><strong>蹲着转向</strong>方向键也能代替 WASD。下蹲时用 ↑ 代替 W，避免 Ctrl + W 关闭浏览器标签页。</div>
         <div class="coach realOnly"><strong>横板刹停</strong>低速直滑时按 <b id="stopKey"></b> 约半秒，板身快横过来时松开，再按住 S。</div>
@@ -522,6 +534,10 @@
         <div class="fallTip"></div>
       </div>
     </section>
+    <button id="xrayOpen" aria-haspopup="dialog" aria-controls="xray" hidden>
+      <span>摔伤部位 <span id="sore"></span></span>
+      <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3H8M16 3H21V8M3 16V21H8M16 21H21V16M8 11L13 6Q14 3 16 6Q20 6 18 10L13 15Q11 20 8 17Q3 17 6 13Z"/></svg>看 X 光片</strong>
+    </button>
     <div id="results" hidden></div>
     <div id="settings">
       <div id="touchPrefs" class="phone">
@@ -550,8 +566,22 @@
     </div>
   </div>
 </div>
+<dialog id="xray" aria-labelledby="xrayTitle">
+  <header>
+    <div><span class="xrCaption">雪场医务室　/　07 号选手</span><h2 id="xrayTitle">全身 X 光片</h2></div>
+    <button id="xrayClose" aria-label="关闭 X 光片" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+  </header>
+  <div class="xrSheet">
+    <div id="xrFilm"></div>
+    <div class="xrReport">
+      <div class="xrCaption" id="xrCount"></div>
+      <div id="xrParts" role="group" aria-label="查看各部位"></div>
+      <div id="xrQuip" aria-live="polite"></div>
+    </div>
+  </div>
+</dialog>
 <div id="loading">正在给雪道铺软垫…</div>
-<script src="./game-75957a80565b.js"></script></body></html>
+<script src="./game-3c08d8c1bda9.js"></script></body></html>
 
 <!--
 Google Inc.
