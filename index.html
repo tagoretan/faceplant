@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./game-a1d657945047.css">
+<link rel="stylesheet" href="./game-24ea4b47f69e.css">
 </head>
 <body data-mode="menu">
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -48,6 +48,25 @@
   <path stroke-width="6" d="M24 19h.1M43 19h.1"/>
   <path d="M24 29h13M60 42q3 11-16 12" stroke-width="2"/>
   <path stroke="#83512b" stroke-width="5" d="m45 53-5 1m5-4-5 1m-19 0-3-2m2 5-3-2"/>
+</symbol>
+<symbol id="face-silver-cat" viewBox="0 0 80 70">
+  <path d="M6 42a34 36 0 0 1 68 0" stroke-width="7"/>
+  <path stroke="#ffe4c5" d="M6 42a34 36 0 0 1 68 0" stroke-width="3.5"/>
+  <path fill="#969da9" d="M13 33Q7 21 11 6q3-4 18 10a42 42 0 0 1 22 0Q66 2 69 6q4 15-2 27 8 27-27 31Q5 60 13 33Z"/>
+  <path fill="#ffa7af" stroke="none" d="m15 11 11 10-11 6Zm50 0-11 10 11 6Z"/>
+  <path fill="#e5e3db" stroke="none" d="M15 42q3-15 12-19l13 7 13-7q9 4 12 19-6 17-25 20-19-3-25-20Z"/>
+  <path fill="#353039" stroke="none" d="M29 28q0-8 4-13 7-2 14 0 4 5 4 13h-3l-3-8-5 9-5-9-3 8ZM13 35l8 5-8-1Zm54 0-8 5 8-1Z"/>
+  <path fill="#fffdf6" stroke="none" d="M19 52q11-12 21-11t21 11q-21 19-42 0Z"/>
+  <g fill="#ffd766"><circle cx="27" cy="38" r="8"/><circle cx="53" cy="38" r="8"/></g>
+  <g stroke="none">
+    <g fill="#30212d"><circle cx="27" cy="37" r="5.9"/><circle cx="53" cy="37" r="5.9"/></g>
+    <g fill="white"><circle cx="25" cy="35" r="2.3"/><circle cx="51" cy="35" r="2.3"/></g>
+    <g fill="#ff9ca2"><ellipse cx="21" cy="48" rx="5" ry="3"/><ellipse cx="59" cy="48" rx="5" ry="3"/></g>
+  </g>
+  <path fill="currentColor" d="m38 45 2 2 2-2Z"/>
+  <g fill="#ffe8d3"><rect x="2" y="28" width="12" height="25" rx="6"/><rect x="66" y="28" width="12" height="25" rx="6"/></g>
+  <path stroke="#d5a46d" d="M7 34v7m66-7v7"/>
+  <path d="M40 47q-3 7-7 2m7-2q3 7 7 2M22 49 5 47m17 6L8 56m50-7 17-2m-17 6 14 3" stroke-width="1.8"/>
 </symbol>
 <symbol id="die" viewBox="0 0 80 70">
   <g transform="rotate(12 40 35)">
@@ -259,12 +278,11 @@
   <div class="closet">
     <h2 id="wardrobeTitle">雪场<span>换装间</span></h2>
     <div class="costumes">
-      <div id="outfits" role="group" aria-label="试穿外观">
-        <button id="shuffleOutfit"><svg class="portrait" aria-hidden="true"><use href="#die"/></svg>随机试穿</button>
-      </div>
+      <div id="outfits" role="group" aria-label="试穿外观"></div>
       <div class="fitting" aria-live="polite"><strong id="outfitName"></strong><span id="outfitLine"></span></div>
       <div class="dressActions">
         <button id="cancelOutfit"><svg aria-hidden="true"><use href="#returnIcon"/></svg>返回</button>
+        <button id="shuffleOutfit"><svg aria-hidden="true"><use href="#die"/></svg>随机试穿</button>
         <button id="wearOutfit">就穿这套 <kbd>ENTER</kbd><svg aria-hidden="true"><use href="#check"/></svg></button>
       </div>
     </div>
@@ -557,6 +575,7 @@
       <label for="gain" class="setting">转向力度 <input type="range" id="gain" min="65" max="145" step="5" value="100"><b id="gainValue"></b></label>
     </div>
     <div class="actions" id="actions">
+      <button id="shareOpen" aria-haspopup="dialog" aria-controls="shareSheet" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg><span>保存分享图</span></button>
       <button class="hot" id="primary"></button>
       <div id="pauseOptions" hidden>
         <button id="openGuide"><svg aria-hidden="true"><use href="#manualIcon"/></svg>操作指南</button>
@@ -581,8 +600,20 @@
     </div>
   </div>
 </dialog>
+<dialog id="shareSheet" aria-labelledby="shareTitle">
+  <header>
+    <div><span class="xrCaption">晒一晒这一趟</span><h2 id="shareTitle">分享图</h2></div>
+    <button id="shareClose" aria-label="关闭分享图" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+  </header>
+  <img id="shareImage" alt="">
+  <p id="shareHint"></p>
+  <div class="shareActions">
+    <button id="shareSend" hidden>分享图片</button>
+    <a id="shareSave" hidden>下载图片</a>
+  </div>
+</dialog>
 <div id="loading">正在给雪道铺软垫…</div>
-<script src="./game-4ce263905b35.js"></script></body></html>
+<script src="./game-863241bbc0d7.js"></script></body></html>
 
 <!--
 Google Inc.
