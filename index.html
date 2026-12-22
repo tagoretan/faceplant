@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-edf66af8db36.css">
-<link rel="preload" as="script" href="./game-9d8d92652165.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-2e0931f7d6df.css">
+<link rel="preload" as="script" href="./game-854dcd07f650.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -322,6 +322,12 @@ body{margin:0;overflow:hidden}
 <symbol id="stamp-edge" viewBox="0 0 48 48">
   <path fill="#ff6324" d="m12 5 29 6-24 15Z"/><path d="m11 4 8 37M7 43q5-7 22-5m-5-20 2-5M35 31l5-1"/>
 </symbol>
+<symbol id="stamp-tree" viewBox="0 0 48 48">
+  <path fill="#e58933" d="M26 29h7v15h-7z"/>
+  <path fill="#46cb90" d="m29 3-11 15h5l-9 11h6l-8 8h33l-8-8h6l-9-11h6Z"/>
+  <path fill="#fff" d="m29 3-9 12 7-2 4 3 2-4 5 3Z"/>
+  <path fill="#ffda47" d="M4 14 14 20l-2 5 7 3-11 5 1-6-6-3 5-2Z"/>
+</symbol>
 <symbol id="stamp-potato" viewBox="0 0 48 48">
   <circle fill="#ed9d34" cx="11" cy="12" r="7"/><circle fill="#ed9d34" cx="37" cy="12" r="7"/>
   <path fill="#ffb544" d="M7 27Q5 7 25 7q17 0 17 20 0 15-17 15T7 27Z"/>
@@ -378,6 +384,7 @@ body{margin:0;overflow:hidden}
     </div>
     <div class="pass">
       <div class="tickets" role="group" aria-label="选择雪道">
+        <button id="cpTarget" hidden aria-pressed="true"><svg class="art" viewBox="0 0 220 110"><use href="#ridgeScene"/></svg><span class="discipline">生涯雪场 ›</span><strong></strong><small></small></button>
         <button id="ridge" aria-pressed="true">
           <svg class="art" viewBox="0 0 220 110" preserveAspectRatio="none" aria-hidden="true">
             <g id="ridgeScene">
@@ -407,6 +414,33 @@ body{margin:0;overflow:hidden}
           </svg>
           <span class="discipline">人群障碍</span><strong>室内训练场</strong>
           <small id="indoorLength"></small><i><svg><use href="#check"/></svg></i>
+        </button>
+        <button id="wild" aria-pressed="false" aria-keyshortcuts="3" title="随机生成雪道 (3)">
+          <svg class="art" viewBox="0 0 155 91" aria-hidden="true">
+            <g id="wildScene">
+              <path fill="#42ada9" d="M1 91 55 53 72 64 110 22 155 52V91Z"/>
+              <path fill="#f2fcff" d="M71 65 110 22 137 40 118 37 112 48 103 42Z"/>
+              <path fill="#176579" d="m69 91 53-39 10 6 23-11v44Z"/>
+              <path fill="#a3eadf" d="M32 91Q89 71 155 68V91Z"/>
+              <path d="M114 46Q78 64 107 64T94 87" fill="none" stroke="#ffe66c" stroke-dasharray="5 4" stroke-width="3"/>
+              <g transform="translate(127 67) rotate(16)">
+                <rect x="-19" y="-15" width="38" height="38" rx="8" fill="#bd3719"/>
+                <rect x="-19" y="-19" width="38" height="35" rx="8" fill="#ff6828"/>
+                <g fill="white"><circle cx="-10" cy="-10" r="3.7"/><circle cy="-1" r="3.7"/><circle cx="10" cy="7" r="3.7"/></g>
+              </g>
+            </g>
+          </svg>
+          <span class="discipline">随机探索</span><strong>野雪盲盒</strong>
+          <small id="wildLength">抽一座山</small><i><svg><use href="#check"/></svg></i>
+        </button>
+      </div>
+      <div id="wildInfo" hidden>
+        <button id="editCode" aria-haspopup="dialog" aria-controls="mountainPass" title="看雪道图或输入其他编号">
+          <span aria-live="polite"><strong id="hillName"></strong><b id="hillNumber"></b></span>
+          <small id="hillStats"></small>
+        </button>
+        <button id="reroll" aria-keyshortcuts="N" title="随机生成另一座山 (N)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6m-6 4a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg>换一座山
         </button>
       </div>
       <div class="choices">
@@ -439,9 +473,39 @@ body{margin:0;overflow:hidden}
     <div class="guide simpleOnly"><span><kbd>A</kbd><kbd>D</kbd>换刃</span><span><kbd>Shift</kbd>缓换</span><span><kbd>Q</kbd><kbd>E</kbd>朝向</span><span><kbd>W</kbd>压弯</span><span><kbd>S</kbd>搓雪</span><span><kbd>Ctrl</kbd>下蹲</span><span><kbd>空格</kbd>起跳</span></div>
     <div class="guide realOnly"><span><kbd>A</kbd><kbd>D</kbd>左右脚</span><span><kbd>W</kbd>脚尖刃</span><span><kbd>S</kbd>脚跟刃</span><span><kbd>Q</kbd><kbd>E</kbd>拧板</span><span><kbd>Shift</kbd>缓移</span><span><kbd>Ctrl</kbd>下蹲</span><span><kbd>空格</kbd>起跳</span></div>
     <div class="guide"><span><kbd>左键</kbd>伸手</span></div>
-    <div class="record"><svg><use href="#cup"/></svg>最高分 <b id="record">0</b></div>
+    <div class="record"><span id="recordTitle">最高分</span> <b id="record">0</b>
+      <button id="cpOpen" aria-haspopup="dialog" aria-keyshortcuts="P"><svg><use href="#cup"/></svg>我的生涯 <em id="cpCount">0 ★</em></button>
+    </div>
   </footer>
 </div>
+<dialog id="passport" aria-labelledby="cpTitle">
+  <header><div><small>FACEPLANT　/　SEASON 01</small><h2 id="cpTitle">滑雪护照</h2></div>
+    <b id="cpLevel"></b><button id="cpClose" data-action="close" aria-label="关闭护照">×</button>
+  </header>
+  <div id="cpTabs"></div>
+  <div id="cpPage"></div>
+</dialog>
+<dialog id="mountainPass" aria-labelledby="mapName">
+  <header><h2 id="mapName"></h2><button id="closeMap" aria-label="关闭雪道图">×</button></header>
+  <div id="mapStats"></div>
+  <div class="mapPaper">
+    <canvas id="pisteMap" width="960" height="260" aria-label="从左至右是起点到终点的雪道俯视示意图"></canvas>
+    <div id="zoneNames"></div>
+  </div>
+  <div class="legend"><span>冰面</span><span>深粉雪</span><span>堆积雪</span><span>起伏</span></div>
+  <div id="mapSites" hidden></div>
+  <div class="drawStyles" role="group" aria-label="按风格换一座山">
+    <strong>按风格换山</strong>
+    <button data-draw="park">小公园</button><button data-draw="forest">森林</button>
+    <button data-draw="powder">粉雪</button><button data-draw="ice">冰面</button><button data-draw="bumps">雪包</button>
+  </div>
+  <label for="hillCode">输入雪场编号</label>
+  <div class="codeRow">
+    <input id="hillCode" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" spellcheck="false" aria-describedby="codeError" placeholder="6 位数字">
+    <button id="useCode">载入雪场</button>
+  </div>
+  <p id="codeError" role="alert" hidden>请输入 100000 至 999999 的六位编号</p>
+</dialog>
 <section id="wardrobe" aria-labelledby="wardrobeTitle" hidden>
   <div id="turntable" aria-hidden="true"></div>
   <div class="closet">
@@ -514,7 +578,8 @@ body{margin:0;overflow:hidden}
 <div id="hud" hidden>
   <button id="leaveLesson" hidden>退出试滑</button>
   <button id="skipDemo" hidden>跳过演示  ›</button>
-  <div class="track"><div><span id="section"></span><span><b id="distance">0</b> / <span id="total"></span> m</span></div><div class="progress"><i id="fill"></i></div>
+  <div id="cpHint" hidden></div>
+  <div class="track"><div><span id="section"></span><span><b id="distance">0</b> / <span id="total"></span> m</span></div><div class="progress"><i id="fill"></i><b id="cpMarker" hidden></b></div>
     <button class="snowReadout" id="snowView" title="切换雪痕俯视镜头 (C)" aria-pressed="false"><b id="snowName"></b><span>厚 <b id="snowDepth"></b></span><span>硬度 <b id="snowHard"></b></span><span>粉度 <b id="snowPowder"></b></span><b id="snowNext"></b><b id="snowAdvice"></b><span class="viewKey">C 俯视</span></button>
   </div>
   <div class="points"><b id="points">0</b><small>得分</small><div id="streak"></div></div>
@@ -660,7 +725,8 @@ body{margin:0;overflow:hidden}
         <div class="coach simpleOnly"><strong>微调弯度</strong>也可以左右拖动下方的立刃条，离中心越远，立刃角度越大。</div>
       </div>
       <div class="coach ridgeOnly"><strong>转弯控速</strong>平整路段可以直冲。看到堆雪或起伏，提前走 S 弯。滑向越横，减速越明显。冰面轻压刃。</div>
-      <div class="coach ridgeOnly realOnly"><strong>连弯练习</strong><span class="desktopHelp">在起点按 B 进入冰碗谷。</span>沿浅青色雪槽滑，提示变绿就换刃。</div>
+      <div class="coach ridgeOnly realOnly" id="bowlGuide"><strong>连弯练习</strong><span class="desktopHelp">在起点按 B 进入冰碗谷。</span>沿浅青色雪槽滑，提示变绿就换刃。</div>
+      <div class="coach" id="wildGuide" hidden><strong>野雪盲盒</strong>点山名选风格或输入六位编号。小公园对准蓝箭头，飞过橙线落地加 160 分。森林里穿过两棵绑橙垫的雪松加 120 分。两种都可以绕开。<span class="desktopHelp">按 R 重滑本山。</span></div>
       <div class="coach hallOnly"><strong>避让学员</strong>从横滑学员身后绕过。看到「正后方来人」就转向让开，推挡只能用在前方。</div>
     </section>
     <section id="snowPage" role="tabpanel" aria-labelledby="snowTab" tabindex="0" aria-hidden="true" inert>
@@ -728,6 +794,7 @@ body{margin:0;overflow:hidden}
       <span>摔伤部位 <span id="sore"></span></span>
       <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3H8M16 3H21V8M3 16V21H8M16 21H21V16M8 11L13 6Q14 3 16 6Q20 6 18 10L13 15Q11 20 8 17Q3 17 6 13Z"/></svg>看 X 光片</strong>
     </button>
+    <button id="cpReward" hidden></button>
     <div id="results" hidden></div>
     <div id="settings">
       <button class="setting" data-mixer aria-haspopup="dialog">声音设置 <strong>音乐与音效 ›</strong></button>
@@ -755,6 +822,7 @@ body{margin:0;overflow:hidden}
         <button data-mixer aria-label="声音设置" title="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
       </div>
       <button class="plain" id="again" hidden>重练</button>
+      <button class="plain" id="nextHill" hidden>换一座山</button>
       <button class="plain" id="back">返回起点</button>
     </div>
   </div>
@@ -801,8 +869,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-edf66af8db36.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-9d8d92652165.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-2e0931f7d6df.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-854dcd07f650.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
