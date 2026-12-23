@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-cda7251f499e.css">
-<link rel="preload" as="script" href="./game-b4dabd17e408.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-fc631f6a1d8e.css">
+<link rel="preload" as="script" href="./game-f32c6c54f92f.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -353,11 +353,77 @@ body{margin:0;overflow:hidden}
   <circle cx="36" cy="26" r="8" fill="white"/>
   <path d="M35 26l9 1-4 5h-6z" fill="#41d9ff"/>
 </symbol>
+<g id="ridgeScene">
+            <circle cx="175" cy="38" r="20" fill="#ffac42"/>
+            <path fill="#729bbb" d="M45 110 110 49 132 65 164 27 220 82V110"/>
+            <path fill="#e8f7ff" d="m111 48-23 22 20-9 7 9 7-6 11 2Zm53-21-30 36 21-11 6 6 7-8 20 13Z"/>
+            <path fill="#396884" d="m161 58-35 45-31 7H220V93l-20-21-9 10-15-22-9 11Z"/>
+            <path fill="#badeee" d="M220 87q-85-12-149 23h149"/>
+            <path fill="#17344b" d="m205 32-13 35h6l-13 24h16v11h7V91h12V80l-10-13h7Zm-21 35-10 19h4l-8 13h11v6h4v-6h9l-7-14h4Z"/>
+            </g>
+<g id="indoorScene">
+            <path fill="#95bccd" d="M101 110V94l97-71 22 12v75"/>
+            <path fill="#357584" d="M108 110V97l92-58 20 12v59"/>
+            <path fill="#72dccc" d="M117 99 200 47v49Z"/>
+            <path fill="none" stroke="#25516b" stroke-width="4" d="m103 99 98-63 23 15m-34 1v43m-15-38v38m-14-31v36m-13-29v29m-11-21v25m-11-17v17"/>
+            <path fill="#fff" d="M80 110q87-17 140-45v45"/>
+            <path fill="#89bad5" d="M115 110q79-11 105-40v40"/>
+            <path fill="#ff6526" d="m186 80 27-15-5 13 5 5-27 11Z"/>
+            <path fill="#1a455a" d="M184 75h4v31h-4z"/>
+            </g>
+<symbol id="chapterPatch" viewBox="0 0 72 72">
+  <path fill="#041631" stroke="#041631" stroke-width="7" d="M9 10Q36-1 63 10l-4 31Q56 56 36 66Q16 56 13 41Z"/>
+  <path fill="currentColor" stroke="#fff9e5" stroke-width="3.1" d="M9 10Q36-1 63 10l-4 31Q56 56 36 66Q16 56 13 41Z"/>
+  <path fill="#031b4544" d="M15 35L60 18L57 42Q53 54 36 63Q18 51 16 41Z"/>
+  <path fill="none" stroke="#fff9e5" stroke-width="2" stroke-dasharray="3 3" d="M15 15Q36 7 57 15"/>
+</symbol>
+<symbol id="chapter-snow" viewBox="0 0 72 72">
+  <use href="#chapterPatch"/>
+  <path fill="#18344c" stroke="#fffde5" stroke-width="3" d="M8 27Q36 21 64 27L58 45Q48 50 39 42Q36 38 33 42Q24 50 14 45Z"/>
+  <path fill="#ffe05e" d="M15 29Q36 26 57 29L54 41Q48 44 39 37Q36 35 33 37Q24 44 18 41Z"/>
+  <path stroke="#fff" stroke-width="3" d="M25 30l-5 7m12-7-4 6"/>
+  <path stroke="#fdf2cc" stroke-width="2.5" d="M31 49q5 5 10 0" fill="none"/>
+</symbol>
+<symbol id="chapter-air" viewBox="0 0 72 72">
+  <use href="#chapterPatch"/>
+  <path fill="#fff" d="M11 47q25-5 41-31l7 18-23 23H19Z"/>
+  <path fill="#5440be" d="m19 47 17-9L56 20 45 40 31 53Z"/>
+  <path fill="#ffcd22" stroke="#112342" stroke-width="2.4" d="m46 19 21-12-6 21-4-6-14 12-6-7 14-9Z"/>
+  <path fill="#fff" d="M19 16l3 7 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+</symbol>
+<symbol id="chapter-timber" viewBox="0 0 72 72">
+  <use href="#chapterPatch"/>
+  <circle cx="49" cy="23" r="8" fill="#ffdc47"/>
+  <path d="M16 48L44 21L59 41Q52 55 36 61Z" fill="#255271"/>
+  <path fill="#0c493c" stroke="#fff" stroke-width="3" d="M28 14L12 33h6L8 45h17v8h6v-8h17L38 33h6Z"/>
+  <path fill="#6af496" d="M28 19L17 32L28 27L39 32ZM22 34l-8 9 14-4 14 4-9-9-5-2Z"/>
+  <path fill="#ffd562" d="m42 31 20 3-2-5 9 10-10 7 1-5-20-3Z" stroke="#072441" stroke-width="2"/>
+</symbol>
+<symbol id="chapter-peak" viewBox="0 0 72 72">
+  <use href="#chapterPatch"/>
+  <circle cx="44" cy="25" r="10" fill="#ffdd46"/>
+  <path fill="#124d90" d="M5 47L28 17L40 32L48 25L68 47Z" stroke="#fffde8" stroke-width="3"/>
+  <path fill="#b6f3ff" d="M13 39L28 18L41 35L48 26L61 41L46 34L42 39L27 28L22 38Z"/>
+  <path fill="#d8feff" d="M31 43L51 35L43 44Z"/>
+  <path fill="#ffdc48" d="M36 43l3 6h7l-6 4 2 6-6-4-6 4 2-6-6-4h7Z"/>
+</symbol>
+<symbol id="tourView" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></symbol>
+<symbol id="tourGrid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 3h5v5H2zm7.5 0h5v5h-5zM17 3h5v5h-5zM2 10h5v5H2zm7.5 0h5v5h-5zm7.5 0h5v5h-5zM2 17h5v5H2zm7.5 0h5v5h-5zm7.5 0h5v5h-5z"/></symbol>
+<symbol id="tourLock" viewBox="0 0 24 24"><path d="M6.5 11V8a5.5 5.5 0 0 1 11 0v3" stroke-width="3"/><rect x="3" y="10" width="18" height="13" rx="3" fill="currentColor" stroke="none"/><path d="M12 15v3" stroke="#102943" stroke-width="3.5"/></symbol>
+<symbol id="tourArrow" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" stroke-width="4.5"/></symbol>
+<symbol id="tourStar" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1" d="m12 1.5 3.3 6.4 7.1 1-5.1 5 1.1 7.2-6.4-3.3-6.4 3.3 1.1-7.2-5.1-5 7.1-1Z"/></symbol>
+<symbol id="tourFocus" viewBox="0 0 24 24"><circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="4"/><path d="m11 13 10-10m-4 4V4l3-3v3h3l-3 3Z"/></symbol>
+<symbol id="tourSlope" viewBox="0 0 24 24"><path d="M2 20h20V4Zm10 0a9 9 0 0 0-2-6"/><circle cx="5" cy="6" r="2"/></symbol>
+<symbol id="tourMeasure" viewBox="0 0 24 24"><path d="M3 8v8m18-8v8M4 12h16m-11-3-3 3 3 3m6-6 3 3-3 3"/></symbol>
 </defs></svg>
 <canvas id="world"></canvas><div class="vignette"></div>
 <div id="home">
   <button id="openWardrobe" aria-keyshortcuts="K"><svg aria-hidden="true"><use href="#shirt"/></svg>换装<kbd>K</kbd></button>
   <div class="brand"><svg viewBox="-55 -29 110 54"><path fill="currentColor" d="M-55 21L-13 -24L-5 -14L-36 21Z M-27 21L10 -27L53 21H26L9 0L-7 21Z"/><path fill="#ff561b" d="M2 21L10 10L19 21Z"/></svg><i>FACE<span>PLANT</span></i></div>
+  <div class="tourHead">
+    <button id="tourBack"><svg><use href="#returnIcon"/></svg>返回<kbd>ESC</kbd></button>
+    <strong><i class="stripes"></i><span id="tourTitle">选择雪场</span></strong>
+  </div>
   <main>
     <div class="masthead">
       <h1>滑雪全靠<span>脸</span></h1>
@@ -383,56 +449,15 @@ body{margin:0;overflow:hidden}
       <span class="dedication"><span class="ridgeOnly">雪板负责滑，脸负责刹</span><span class="hallOnly">我刹住了，后面那位没刹住</span></span>
     </div>
     <div class="pass">
-      <div class="tickets" role="group" aria-label="选择雪道">
-        <button id="cpTarget" hidden aria-pressed="true"><svg class="art" viewBox="0 0 220 110"><use href="#ridgeScene"/></svg><span class="discipline">生涯雪场 ›</span><strong></strong><small></small></button>
-        <button id="ridge" aria-pressed="true">
-          <svg class="art" viewBox="0 0 220 110" preserveAspectRatio="none" aria-hidden="true">
-            <g id="ridgeScene">
-            <circle cx="175" cy="38" r="20" fill="#ffac42"/>
-            <path fill="#729bbb" d="M45 110 110 49 132 65 164 27 220 82V110"/>
-            <path fill="#e8f7ff" d="m111 48-23 22 20-9 7 9 7-6 11 2Zm53-21-30 36 21-11 6 6 7-8 20 13Z"/>
-            <path fill="#396884" d="m161 58-35 45-31 7H220V93l-20-21-9 10-15-22-9 11Z"/>
-            <path fill="#badeee" d="M220 87q-85-12-149 23h149"/>
-            <path fill="#17344b" d="m205 32-13 35h6l-13 24h16v11h7V91h12V80l-10-13h7Zm-21 35-10 19h4l-8 13h11v6h4v-6h9l-7-14h4Z"/>
-            </g>
-          </svg>
-          <span class="discipline">单人速降</span><strong>北脊野雪道</strong>
-          <small id="ridgeLength"></small><i><svg><use href="#check"/></svg></i>
-        </button>
-        <button id="indoor" aria-pressed="false">
-          <svg class="art" viewBox="0 0 220 110" preserveAspectRatio="none" aria-hidden="true">
-            <g id="indoorScene">
-            <path fill="#95bccd" d="M101 110V94l97-71 22 12v75"/>
-            <path fill="#357584" d="M108 110V97l92-58 20 12v59"/>
-            <path fill="#72dccc" d="M117 99 200 47v49Z"/>
-            <path fill="none" stroke="#25516b" stroke-width="4" d="m103 99 98-63 23 15m-34 1v43m-15-38v38m-14-31v36m-13-29v29m-11-21v25m-11-17v17"/>
-            <path fill="#fff" d="M80 110q87-17 140-45v45"/>
-            <path fill="#89bad5" d="M115 110q79-11 105-40v40"/>
-            <path fill="#ff6526" d="m186 80 27-15-5 13 5 5-27 11Z"/>
-            <path fill="#1a455a" d="M184 75h4v31h-4z"/>
-            </g>
-          </svg>
-          <span class="discipline">人群障碍</span><strong>室内训练场</strong>
-          <small id="indoorLength"></small><i><svg><use href="#check"/></svg></i>
-        </button>
-        <button id="wild" aria-pressed="false" aria-keyshortcuts="3" title="随机生成雪道 (3)">
-          <svg class="art" viewBox="0 0 155 91" aria-hidden="true">
-            <g id="wildScene">
-              <path fill="#42ada9" d="M1 91 55 53 72 64 110 22 155 52V91Z"/>
-              <path fill="#f2fcff" d="M71 65 110 22 137 40 118 37 112 48 103 42Z"/>
-              <path fill="#176579" d="m69 91 53-39 10 6 23-11v44Z"/>
-              <path fill="#a3eadf" d="M32 91Q89 71 155 68V91Z"/>
-              <path d="M114 46Q78 64 107 64T94 87" fill="none" stroke="#ffe66c" stroke-dasharray="5 4" stroke-width="3"/>
-              <g transform="translate(127 67) rotate(16)">
-                <rect x="-19" y="-15" width="38" height="38" rx="8" fill="#bd3719"/>
-                <rect x="-19" y="-19" width="38" height="35" rx="8" fill="#ff6828"/>
-                <g fill="white"><circle cx="-10" cy="-10" r="3.7"/><circle cy="-1" r="3.7"/><circle cx="10" cy="7" r="3.7"/></g>
-              </g>
-            </g>
-          </svg>
-          <span class="discipline">随机探索</span><strong>野雪盲盒</strong>
-          <small id="wildLength">抽一座山</small><i><svg><use href="#check"/></svg></i>
-        </button>
+      <div id="tourInfo">
+        <div id="courseLabel" aria-live="polite" aria-atomic="true">
+          <span id="courseGrade"></span><strong id="courseName"></strong>
+          <span id="courseScore"><svg><use href="#tourStar"/></svg><b id="stageStars"></b></span>
+          <button id="scoutOpen" aria-controls="scout"><svg><use href="#tourView"/></svg>看全程</button>
+        </div>
+        <div id="courseMeta"><span id="stageFeature"></span><span><svg><use href="#tourMeasure"/></svg><b id="stageLength"></b></span><span><svg><use href="#tourSlope"/></svg><b id="stagePitch"></b></span></div>
+        <div id="courseBlurb"></div>
+        <div id="lockNote" hidden><svg><use href="#tourLock"/></svg><span id="lockCopy"></span></div>
       </div>
       <div id="wildInfo" hidden>
         <button id="editCode" aria-haspopup="dialog" aria-controls="mountainPass" title="看雪道图或输入其他编号">
@@ -451,14 +476,14 @@ body{margin:0;overflow:hidden}
         <button id="assistHome" aria-pressed="true" title="黄条准备，变绿时轻点收腿或推挡 (G)">滑行辅助<i class="assistSwitch"></i></button>
         <button id="stanceHome" title="切换单板站姿"><span id="stanceLabel"></span><svg><use href="#swap"/></svg></button>
       </div>
-      <div class="tear"></div>
+
       <button id="firstSlide" hidden aria-keyshortcuts="T">
         <svg class="art" viewBox="0 0 46 48" aria-hidden="true">
           <path d="M4 39Q38 43 22 35Q8 28 34 26" fill="none" stroke="#a6eaff" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 5"/>
           <path d="M33 26 38 4" stroke="white" stroke-width="3" stroke-linecap="round"/>
           <path d="M37 5 34 19 10 9Z" fill="#d7ff39"/>
         </svg>
-        <span><strong>第一次滑？先试一小段</strong><small>跟着提示穿过旗门，随时可退出</small></span>
+        <span><strong>第一次滑？</strong><small>跟着旗门练 22 米</small></span>
         <b>去试滑 <kbd>T</kbd><svg><use href="#fast"/></svg></b>
       </button>
       <div class="launchRow">
@@ -466,17 +491,50 @@ body{margin:0;overflow:hidden}
         <button id="schoolOpen">新手试滑</button>
         <button id="bowl" class="ridgeOnly realOnly" title="从冰碗谷 526 米处开始练习，不计全程纪录">连弯练习 <kbd>B</kbd></button>
       </div>
+      <div class="tourLinks">
+        <button id="challengeOpen"><svg><use href="#tourFocus"/></svg>本站挑战 <svg><use href="#tourArrow"/></svg></button>
+        <button class="record" id="recordOpen" aria-label="查看个人纪录"><svg><use href="#cup"/></svg><span id="recordTitle">最高分</span> <b id="record">0</b></button>
+      </div>
     </div>
   </main>
-  <footer>
-    <span class="compactHelp"><kbd>H</kbd> 操作指南</span>
-    <div class="guide simpleOnly"><span><kbd>A</kbd><kbd>D</kbd>换刃</span><span><kbd>Shift</kbd>缓换</span><span><kbd>Q</kbd><kbd>E</kbd>朝向</span><span><kbd>W</kbd>压弯</span><span><kbd>S</kbd>搓雪</span><span><kbd>Ctrl</kbd>下蹲</span><span><kbd>空格</kbd>起跳</span></div>
-    <div class="guide realOnly"><span><kbd>A</kbd><kbd>D</kbd>左右脚</span><span><kbd>W</kbd>脚尖刃</span><span><kbd>S</kbd>脚跟刃</span><span><kbd>Q</kbd><kbd>E</kbd>拧板</span><span><kbd>Shift</kbd>缓移</span><span><kbd>Ctrl</kbd>下蹲</span><span><kbd>空格</kbd>起跳</span></div>
-    <div class="guide"><span><kbd>左键</kbd>伸手</span></div>
-    <div class="record"><span id="recordTitle">最高分</span> <b id="record">0</b>
-      <button id="cpOpen" aria-haspopup="dialog" aria-keyshortcuts="P"><svg><use href="#cup"/></svg>我的生涯 <em id="cpCount">0 ★</em></button>
+  <footer id="shelf">
+    <div class="shelfTop">
+      <button id="tourOpen" aria-controls="courseStrip" aria-expanded="false" aria-keyshortcuts="Space"><svg><use href="#tourGrid"/></svg><strong>全部雪场</strong><span id="tourCount"></span><kbd>SPACE</kbd></button>
+      <div id="tourCue"><svg><use href="#flag"/></svg><span id="tourHint"></span></div>
+      <div class="shelfHelp"><kbd>←</kbd><kbd>→</kbd> 切换雪场</div>
+    </div>
+    <div id="chapters" role="group" aria-label="按阶段跳转"></div>
+    <div class="shelfRow">
+      <button id="tourPrev" aria-label="上一座雪场" aria-keyshortcuts="ArrowLeft"><svg><use href="#tourArrow"/></svg></button>
+      <div id="courseStrip" role="group" aria-label="选择雪场"></div>
+      <button id="tourNext" aria-label="下一座雪场" aria-keyshortcuts="ArrowRight"><svg><use href="#tourArrow"/></svg></button>
     </div>
   </footer>
+  <section id="scout" aria-label="全程线路预览" hidden>
+    <div class="scoutHUD">
+      <div id="scoutForks" role="group" aria-label="跳到岔口，单独切换该处的预览线路" hidden></div>
+      <div class="scoutRoute">
+        <span><svg><use href="#tourView"/></svg>线路预览</span>
+        <button type="button" id="scoutLine" hidden></button>
+        <strong id="scoutPlace" aria-live="polite"></strong>
+        <span class="scoutMeter"><b id="scoutDistance"></b> / <span id="scoutTotal"></span></span>
+      </div>
+      <div class="scoutProgress">
+        <button id="scoutPlay" aria-keyshortcuts="Space">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8Z" fill="currentColor"/></svg>
+        </button>
+        <input id="scoutSlider" type="range" min="0" max="100" value="0" step="1" aria-label="预览位置（米）">
+        <svg><use href="#flag"/></svg>
+      </div>
+      <div id="scoutParts" role="group" aria-label="分段预览"></div>
+    </div>
+    <div class="scoutActions">
+      <div id="scoutStatus"></div>
+      <button id="scoutLaunch"><span id="scoutLaunchText"></span><svg><use href="#fast"/></svg></button>
+    </div>
+  </section>
+  <div id="tourFlash" aria-hidden="true"></div>
 </div>
 <dialog id="passport" aria-labelledby="cpTitle">
   <header><div><small>FACEPLANT　/　SEASON 01</small><h2 id="cpTitle">滑雪护照</h2></div>
@@ -575,6 +633,7 @@ body{margin:0;overflow:hidden}
     </div>
   </section>
 </div>
+<canvas id="routeMap" width="276" height="356" aria-label="前方雪道，绿色为稳线，橙色为技术线，黄色箭头是当前位置" hidden></canvas>
 <div id="hud" hidden>
   <button id="leaveLesson" hidden>退出试滑</button>
   <button id="skipDemo" hidden>跳过演示  ›</button>
@@ -629,7 +688,8 @@ body{margin:0;overflow:hidden}
   </div>
 </div>
 <nav>
-  <button id="album"><svg><use href="#book"/></svg>摔跤图鉴 <b id="count"></b></button>
+  <button id="cpOpen" aria-label="我的生涯" aria-haspopup="dialog" aria-keyshortcuts="P"><svg><use href="#cup"/></svg><span>我的生涯</span> <em id="cpCount">0 ★</em></button>
+  <button id="album" aria-label="摔跤图鉴"><svg><use href="#book"/></svg><span>摔跤图鉴</span> <b id="count"></b></button>
   <button class="icon" id="music" data-mixer title="声音设置" aria-label="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
   <button class="icon" id="audio" title="声音开关 (M)" aria-label="声音开关"><svg><use href="#sound"/></svg></button>
   <button class="icon" id="how" title="操作指南 (H)" aria-label="操作指南"><svg><use href="#help"/></svg></button>
@@ -869,8 +929,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-cda7251f499e.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-b4dabd17e408.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-fc631f6a1d8e.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-f32c6c54f92f.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
