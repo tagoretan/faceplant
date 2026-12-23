@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-d519170f64a7.css">
-<link rel="preload" as="script" href="./game-218535cf4b3d.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-be9fae7efabb.css">
+<link rel="preload" as="script" href="./game-042f63d30b59.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -630,6 +630,7 @@ body{margin:0;overflow:hidden}
   <section class="schoolCard" role="dialog" aria-modal="true" aria-labelledby="schoolTitle">
     <div class="schoolHead">
       <div><span id="schoolTag"></span><h2 id="schoolTitle"></h2></div>
+      <button id="schoolSettings" hidden>操控设置</button>
       <button data-mixer aria-label="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
       <button id="schoolBack">回起点</button>
     </div>
@@ -764,8 +765,14 @@ body{margin:0;overflow:hidden}
       </svg>
       <div class="eyebrow"><b class="stripes"></b><span id="kicker"></span></div>
       <h2 id="title"></h2>
+      <div id="motionPause" class="phone" role="status" hidden></div>
       <div id="finishStamp" hidden><svg class="stamp" aria-hidden="true"><use href="#stamp-flyingFinish"/></svg>裁判只数人，没数板。</div>
     </header>
+    <div id="pauseOptions" hidden>
+      <button id="openGuide"><svg aria-hidden="true"><use href="#manualIcon"/></svg>操作指南</button>
+      <button id="openSettings"><svg aria-hidden="true"><use href="#tuneIcon"/></svg>操控设置</button>
+      <button data-mixer aria-label="声音设置" title="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
+    </div>
     <ol id="pages" hidden></ol>
     <header id="toolBar" hidden>
       <button id="toolBack"><svg aria-hidden="true"><use href="#returnIcon"/></svg>返回</button>
@@ -788,9 +795,10 @@ body{margin:0;overflow:hidden}
       <div class="phone" id="touchGuide">
         <div class="practice">
           <div id="tryPads"></div>
-          <small>在这里试滑，也可以直接按住方向文字</small>
+          <small id="tryHint">在这里试滑，也可以直接按住方向文字</small>
         </div>
         <div class="gestures">
+          <div><strong>体感</strong>在右上角「设置」里开启。<span class="simpleOnly">左右倾斜转弯，压低上沿压弯、下沿刹车。</span><span class="realOnly">左右倾斜移重，压低上沿立脚尖刃、下沿立脚跟刃。</span>按住盘面可临时接管。</div>
           <div class="simpleOnly"><strong>方向盘</strong>左右转弯，上推压弯，下拉刹车。推得越远，弯越急。</div>
           <div class="simpleOnly"><strong>下蹲</strong>短按收腿吸震，长按保持低姿。松开约半秒恢复缓冲。</div>
           <div class="simpleOnly"><strong>起跳</strong>点一下就跳，落地后可以再跳。</div>
@@ -896,6 +904,30 @@ body{margin:0;overflow:hidden}
     <button id="cpReward" hidden></button>
     <div id="results" hidden></div>
     <div id="settings">
+      <section id="motionPrefs" class="phone" data-state="off" aria-label="操控方式">
+        <div class="motionChoice">
+          <span>操控方式</span>
+          <div role="group" aria-label="输入方式">
+            <button id="motionOff" aria-pressed="true">触屏</button>
+            <button id="motionOn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-20 12 12)"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M18 11v2M8 3h8M8 21h8"/></g></svg>体感</button>
+          </div>
+        </div>
+        <div id="motionNote" role="status" hidden></div>
+        <div id="motionTools" hidden>
+          <div class="motionPreview">
+            <div class="motionTarget" aria-hidden="true"><i id="motionDot"></i></div>
+            <div><strong id="motionLive"></strong>
+              <small class="simpleOnly">左右转弯 · 上沿压弯 · 下沿刹车</small>
+              <small class="realOnly">左右移重 · 上沿脚尖 · 下沿脚跟</small>
+            </div>
+            <button id="motionReset">重新校准</button>
+          </div>
+          <label for="motionGain" class="setting">体感灵敏度
+            <input type="range" id="motionGain" min="60" max="160" step="5" value="100">
+            <b id="motionValue">100%</b>
+          </label>
+        </div>
+      </section>
       <button class="setting" data-mixer aria-haspopup="dialog">声音设置 <strong>音乐与音效 ›</strong></button>
       <div id="touchPrefs" class="phone">
         <button id="mirror" aria-pressed="false"><svg><use href="#swap"/></svg> 左右互换</button>
@@ -915,11 +947,6 @@ body{margin:0;overflow:hidden}
     <div class="actions" id="actions">
       <button id="shareOpen" aria-haspopup="dialog" aria-controls="shareSheet" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg><span>保存分享图</span></button>
       <button class="hot" id="primary"></button>
-      <div id="pauseOptions" hidden>
-        <button id="openGuide"><svg aria-hidden="true"><use href="#manualIcon"/></svg>操作指南</button>
-        <button id="openSettings"><svg aria-hidden="true"><use href="#tuneIcon"/></svg>操控设置</button>
-        <button data-mixer aria-label="声音设置" title="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
-      </div>
       <button class="plain" id="again" hidden>重练</button>
       <button class="plain" id="nextHill" hidden>换一座山</button>
       <button class="plain" id="back">返回起点</button>
@@ -968,8 +995,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-d519170f64a7.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-218535cf4b3d.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-be9fae7efabb.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-042f63d30b59.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
