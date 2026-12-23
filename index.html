@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-fc631f6a1d8e.css">
-<link rel="preload" as="script" href="./game-f32c6c54f92f.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-af5d2973b392.css">
+<link rel="preload" as="script" href="./game-96ae444e2405.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -192,6 +192,7 @@ body{margin:0;overflow:hidden}
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></symbol>
 <symbol id="fast" viewBox="0 0 32 24"><path d="M2 3l9 9-9 9m13-18 9 9-9 9" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
 <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></symbol>
+<symbol id="saveDisk" viewBox="0 0 24 24"><path d="M4 3h12l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4Z"/><path d="M7 3v6h8V3M7 21v-8h10v8M13 5v2"/></symbol>
 <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0V3Zm0 2H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-4 1h8"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><rect x="4" y="2" width="17" height="20" rx="3"/><path d="M2 7h4M2 12h4M2 17h4M10 9l3-3 4 4-3 3-4-4ZM10 17h7"/></symbol>
 <symbol id="manualIcon" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" stroke-linejoin="round"/></symbol>
@@ -536,6 +537,45 @@ body{margin:0;overflow:hidden}
   </section>
   <div id="tourFlash" aria-hidden="true"></div>
 </div>
+<dialog id="saveDialog" aria-labelledby="saveTitle">
+  <header>
+    <div><small>FACEPLANT　/　SEASON 01</small><h2 id="saveTitle">雪季存档</h2></div>
+    <button id="saveClose" aria-label="关闭存档" autofocus>×</button>
+  </header>
+  <section id="saveScroller">
+    <div id="saveMain">
+      <div id="saveAuto">
+        <div id="savePoster"></div>
+        <div class="saveInfo"><span id="saveStatus"></span><strong id="saveCourse"></strong><div id="saveStats"></div></div>
+      </div>
+      <div class="saveTools"><h3>手动存档</h3><span>只在你存入时更新</span></div>
+      <div id="saveCards"></div>
+      <div class="saveTools" id="saveFiles">
+        <button id="saveExport"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>导出存档</button>
+        <button id="saveImport"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 16v4h18v-4"/></svg>导入存档</button>
+        <input id="saveFile" type="file" accept=".json,application/json" hidden>
+        <button id="saveSend">生成迁移码</button>
+        <button id="saveReceive">粘贴迁移码</button>
+      </div>
+      <div id="saveHistory">
+        <button id="saveUndo" hidden>↶　撤销读档</button>
+      </div>
+      <p id="saveGuide"></p>
+    </div>
+    <div id="saveTransfer" hidden>
+      <h3 id="saveTransferTitle"></h3>
+      <p id="saveTransferHelp"></p>
+      <textarea id="saveCode" rows="5" autocapitalize="off" spellcheck="false" autocomplete="off" aria-labelledby="saveTransferTitle" placeholder="FP1-"></textarea>
+      <div class="saveTools"><button id="saveReturn">返回</button><button id="saveCodeAction" class="savePrimary"></button></div>
+    </div>
+    <div id="saveReview" hidden>
+      <h3 id="saveQuestion"></h3><div id="saveCompare"></div>
+      <p id="saveEffect"></p>
+      <div class="saveTools"><button id="saveCancel">取消</button><button id="saveConfirm" class="savePrimary"></button></div>
+    </div>
+    <div id="saveMessage" role="status" aria-live="polite"></div>
+  </section>
+</dialog>
 <dialog id="passport" aria-labelledby="cpTitle">
   <header><div><small>FACEPLANT　/　SEASON 01</small><h2 id="cpTitle">滑雪护照</h2></div>
     <b id="cpLevel"></b><button id="cpClose" data-action="close" aria-label="关闭护照">×</button>
@@ -689,6 +729,7 @@ body{margin:0;overflow:hidden}
 </div>
 <nav>
   <button id="cpOpen" aria-label="我的生涯" aria-haspopup="dialog" aria-keyshortcuts="P"><svg><use href="#cup"/></svg><span>我的生涯</span> <em id="cpCount">0 ★</em></button>
+  <button id="saveOpen" aria-label="存档" aria-haspopup="dialog" aria-keyshortcuts="V"><svg aria-hidden="true"><use href="#saveDisk"/></svg><span>存档</span></button>
   <button id="album" aria-label="摔跤图鉴"><svg><use href="#book"/></svg><span>摔跤图鉴</span> <b id="count"></b></button>
   <button class="icon" id="music" data-mixer title="声音设置" aria-label="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
   <button class="icon" id="audio" title="声音开关 (M)" aria-label="声音开关"><svg><use href="#sound"/></svg></button>
@@ -929,8 +970,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-fc631f6a1d8e.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-f32c6c54f92f.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-af5d2973b392.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-96ae444e2405.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
