@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-af5d2973b392.css">
-<link rel="preload" as="script" href="./game-1e49ad2a713d.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-d519170f64a7.css">
+<link rel="preload" as="script" href="./game-218535cf4b3d.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -539,28 +539,26 @@ body{margin:0;overflow:hidden}
 </div>
 <dialog id="saveDialog" aria-labelledby="saveTitle">
   <header>
-    <div><small>FACEPLANT　/　SEASON 01</small><h2 id="saveTitle">雪季存档</h2></div>
+    <div><small>FACEPLANT　/　SEASON 01</small><h2 id="saveTitle">生涯存档</h2></div>
     <button id="saveClose" aria-label="关闭存档" autofocus>×</button>
   </header>
   <section id="saveScroller">
     <div id="saveMain">
       <div id="saveAuto">
         <div id="savePoster"></div>
-        <div class="saveInfo"><span id="saveStatus"></span><strong id="saveCourse"></strong><div id="saveStats"></div></div>
+        <div class="saveInfo"><span id="saveStatus" role="status"></span><strong id="saveCourse"></strong><div id="saveStats"></div></div>
       </div>
-      <div class="saveTools"><h3>手动存档</h3><span>只在你存入时更新</span></div>
-      <div id="saveCards"></div>
+      <button id="saveLegacy" hidden>发现旧版进度　查看可找回的成绩 ›</button>
+      <p id="saveGuide"></p>
+      <div id="saveCodes" class="saveTools">
+        <button class="savePrimary" id="saveSend"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-4M8 12h13m-4-4 4 4-4 4"/></svg>生成迁移码</button>
+        <button id="saveReceive"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h5"/></svg>粘贴迁移码</button>
+      </div>
       <div class="saveTools" id="saveFiles">
         <button id="saveExport"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>导出存档</button>
         <button id="saveImport"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 16v4h18v-4"/></svg>导入存档</button>
         <input id="saveFile" type="file" accept=".json,application/json" hidden>
-        <button id="saveSend">生成迁移码</button>
-        <button id="saveReceive">粘贴迁移码</button>
       </div>
-      <div id="saveHistory">
-        <button id="saveUndo" hidden>↶　撤销读档</button>
-      </div>
-      <p id="saveGuide"></p>
     </div>
     <div id="saveTransfer" hidden>
       <h3 id="saveTransferTitle"></h3>
@@ -970,8 +968,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-af5d2973b392.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-1e49ad2a713d.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-d519170f64a7.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-218535cf4b3d.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
