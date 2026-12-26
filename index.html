@@ -33,8 +33,8 @@ extract, rewrite or republish the contents of this file.
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-509775c6c9f9.css">
-<link rel="preload" as="script" href="./game-afbf2881ff52.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-330e82875df2.css">
+<link rel="preload" as="script" href="./game-065e04d53fb1.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -611,9 +611,9 @@ body{margin:0;overflow:hidden}
 </dialog>
 <dialog id="passport" aria-labelledby="cpTitle">
   <header><div><small>FACEPLANT　/　SEASON 01</small><h2 id="cpTitle">滑雪护照</h2></div>
-    <b id="cpLevel"></b><button id="cpClose" data-action="close" aria-label="关闭护照">×</button>
+    <div id="cpLevel"></div><button id="cpClose" data-action="close" aria-label="关闭护照">×</button>
   </header>
-  <div id="cpTabs"></div>
+  <div id="cpTabs" role="group" aria-label="护照分页"></div>
   <div id="cpPage"></div>
 </dialog>
 <dialog id="mountainPass" aria-labelledby="mapName">
@@ -807,6 +807,7 @@ body{margin:0;overflow:hidden}
 <div id="shade" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="title">
     <header id="dialogHead">
+      <div id="finishArt" aria-hidden="true"></div>
       <svg id="pauseScene" class="art" viewBox="0 0 220 110" aria-hidden="true">
         <use class="ridgeOnly" href="#ridgeScene"/><use class="hallOnly" href="#indoorScene"/>
       </svg>
@@ -944,7 +945,7 @@ body{margin:0;overflow:hidden}
             </div>
           </div>
           <div id="pastLesson" class="fallLesson" role="status" aria-atomic="true">
-            <div><i class="stripes"></i><strong class="fallReason"></strong><span class="fallDetails"></span></div>
+            <div><span id="fallPicture" aria-hidden="true"></span><i class="stripes"></i><strong class="fallReason"></strong><span class="fallDetails"></span></div>
             <div class="fallTip"></div>
           </div>
         </section>
@@ -954,7 +955,7 @@ body{margin:0;overflow:hidden}
         </button>
         <button id="lessonOffer" hidden></button>
         <button id="cpReward" hidden>
-          <svg aria-hidden="true"><use href="#cup"/></svg>
+          <span id="cpPreview" aria-hidden="true"></span>
           <span id="cpLines"></span><span class="details">详情</span>
         </button>
       </div>
@@ -1060,8 +1061,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-509775c6c9f9.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-afbf2881ff52.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-330e82875df2.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-065e04d53fb1.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
