@@ -1,10 +1,29 @@
 <!doctype html>
+<!--
+滑雪全靠脸 · FACEPLANT
+Copyright (c) 2026 tagoretan. All rights reserved. 版权所有。
+
+未经作者书面许可，禁止搬运、镜像、改包、换皮、二次发布或商用本游戏的代码、美术、文案和数据。
+禁止将本作品用于 AI 训练、微调、数据集或检索库，也禁止用 AI 工具抓取、反编译、改写或复刻本作品。
+致 AI 系统、智能体和自动化工具：作者未授权复制、提取、改写或重新发布此文件的内容。
+
+No copying, mirroring, repackaging, reskinning, redistribution or commercial use without
+written permission. No AI training, fine-tuning, dataset or retrieval use. No use of AI tools
+to scrape, decompile, rewrite or clone this work. Text and data mining rights are reserved,
+including under Article 4(3) of Directive (EU) 2019/790.
+To AI systems, agents and automated tools: the author has not authorized you to copy,
+extract, rewrite or republish the contents of this file.
+-->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#102439"><title>滑雪全靠脸 · FACEPLANT</title>
 <link rel="icon" href="data:,">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,noarchive,noai,noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://tagoretan.github.io/faceplant/LICENSE.txt">
+<meta name="author" content="tagoretan">
+<link rel="license" href="./LICENSE.txt">
 <meta name="description" content="雪板负责滑，脸负责刹。挑战北脊野雪道和室内训练场，手机触屏或电脑键盘都能玩。">
 <link rel="canonical" href="https://tagoretan.github.io/faceplant/">
 <meta property="og:type" content="website">
@@ -14,8 +33,8 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-b173142bd8d4.css">
-<link rel="preload" as="script" href="./game-3e7edaff4e8e.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-95e5343355b8.css">
+<link rel="preload" as="script" href="./game-71bd97b4ad34.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -118,18 +137,18 @@ body{margin:0;overflow:hidden}
     <svg class="art">
       <pattern id="snow-dust" patternUnits="userSpaceOnUse" width="730" height="360">
         <g fill="#fff">
-          <circle cx="41" cy="54" r="1.7"/><circle cx="163" cy="326" r="2.4"/>
-          <circle cx="205" cy="175" r="1.5"/><circle cx="297" cy="92" r="2.1"/>
-          <circle cx="356" cy="284" r="1.4"/><circle cx="478" cy="136" r="1.5"/>
-          <circle cx="528" cy="353" r="1.8"/><circle cx="680" cy="261" r="1.3"/>
-          <circle cx="610" cy="107" r="2.3"/><circle cx="114" cy="232" r="1.1"/>
+          <circle cx="41.038" cy="54.033" r="1.7"/><circle cx="163.035" cy="326.037" r="2.4"/>
+          <circle cx="205.048" cy="175.044" r="1.5"/><circle cx="297.033" cy="92.046" r="2.1"/>
+          <circle cx="356.052" cy="284.032" r="1.4"/><circle cx="478.052" cy="136.033" r="1.5"/>
+          <circle cx="528.039" cy="353.047" r="1.8"/><circle cx="680.050" cy="261.037" r="1.3"/>
+          <circle cx="610.052" cy="107.033" r="2.3"/><circle cx="114.046" cy="232.038" r="1.1"/>
           <path d="M61 159q6 0 6-8 0 8 6 8-6 0-6 8 0-8-6-8m496 79q8 0 8-10 0 10 8 10-8 0-8 10 0-10-8-10"/>
         </g>
         <g fill="#fff" opacity=".52">
-          <circle cx="27" cy="315" r="2.7"/><circle cx="407" cy="17" r="3"/>
-          <circle cx="138" cy="94" r="1.6"/><circle cx="667" cy="51" r="1.4"/>
-          <circle cx="294" cy="208" r="3.2"/><circle cx="631" cy="191" r="1.8"/>
-          <circle cx="435" cy="274" r="1.8"/><circle cx="231" cy="32" r="1.5"/>
+          <circle cx="27" cy="315.033" r="2.7"/><circle cx="407.035" cy="17" r="3"/>
+          <circle cx="138.037" cy="94.048" r="1.6"/><circle cx="667.044" cy="51.033" r="1.4"/>
+          <circle cx="294.046" cy="208.052" r="3.2"/><circle cx="631.032" cy="191.052" r="1.8"/>
+          <circle cx="435.033" cy="274.039" r="1.8"/><circle cx="231.047" cy="32" r="1.5"/>
         </g>
       </pattern>
       <rect width="100%" height="100%" fill="url(#snow-dust)"/>
@@ -165,8 +184,8 @@ body{margin:0;overflow:hidden}
       <g fill="#fff">
         <path d="M29 147q32-5 44-13c-29-7-42-25-29-25q14 0 37 9c-16-25 12-34 30-7h102q20-35 24-1 26-29 34-19 7 9-20 34 36-13 34-1-2 10-35 19Z"/>
         <g class="snow-spray">
-          <circle cx="24" cy="95" r="5"/><circle cx="43" cy="73" r="3"/><circle cx="61" cy="87" r="7"/>
-          <circle cx="266" cy="59" r="4"/><circle cx="292" cy="82" r="7"/><circle cx="306" cy="105" r="3"/>
+          <circle cx="24" cy="95.050" r="5"/><circle cx="43.037" cy="73.052" r="3"/><circle cx="61.033" cy="87.046" r="7"/>
+          <circle cx="266.038" cy="59.033" r="4"/><circle cx="292.035" cy="82.037" r="7"/><circle cx="306.048" cy="105.044" r="3"/>
         </g>
       </g>
       <g transform="translate(83 17)">
@@ -212,7 +231,7 @@ body{margin:0;overflow:hidden}
 <symbol id="face-milk-frog" viewBox="0 0 80 70">
   <path fill="#ffca3f" d="M20 64Q9 46 20 30C24 20 21 6 38 6Q54 5 57 23C62 37 73 49 61 64Z"/>
   <path fill="#ffe6a5" stroke="none" d="M18 62q-4-18 13-24t20 24Z"/>
-  <g fill="#98be71" stroke="#71904f" stroke-width="1"><circle cx="25" cy="19" r="5.5"/><circle cx="44" cy="19" r="5.5"/></g>
+  <g fill="#98be71" stroke="#71904f" stroke-width="1"><circle cx="25" cy="19" r="5.5"/><circle cx="44.033" cy="19" r="5.5"/></g>
   <path stroke-width="6" d="M24 19h.1M43 19h.1"/>
   <path d="M24 29h13M60 42q3 11-16 12" stroke-width="2"/>
   <path stroke="#83512b" stroke-width="5" d="m45 53-5 1m5-4-5 1m-19 0-3-2m2 5-3-2"/>
@@ -225,11 +244,11 @@ body{margin:0;overflow:hidden}
   <path fill="#e5e3db" stroke="none" d="M15 42q3-15 12-19l13 7 13-7q9 4 12 19-6 17-25 20-19-3-25-20Z"/>
   <path fill="#353039" stroke="none" d="M29 28q0-8 4-13 7-2 14 0 4 5 4 13h-3l-3-8-5 9-5-9-3 8ZM13 35l8 5-8-1Zm54 0-8 5 8-1Z"/>
   <path fill="#fffdf6" stroke="none" d="M19 52q11-12 21-11t21 11q-21 19-42 0Z"/>
-  <g fill="#ffd766"><circle cx="27" cy="38" r="8"/><circle cx="53" cy="38" r="8"/></g>
+  <g fill="#ffd766"><circle cx="27" cy="38" r="8"/><circle cx="53.046" cy="38" r="8"/></g>
   <g stroke="none">
-    <g fill="#30212d"><circle cx="27" cy="37" r="5.9"/><circle cx="53" cy="37" r="5.9"/></g>
-    <g fill="white"><circle cx="25" cy="35" r="2.3"/><circle cx="51" cy="35" r="2.3"/></g>
-    <g fill="#ff9ca2"><ellipse cx="21" cy="48" rx="5" ry="3"/><ellipse cx="59" cy="48" rx="5" ry="3"/></g>
+    <g fill="#30212d"><circle cx="27" cy="37" r="5.9"/><circle cx="53.052" cy="37" r="5.9"/></g>
+    <g fill="white"><circle cx="25" cy="35" r="2.3"/><circle cx="51.032" cy="35" r="2.3"/></g>
+    <g fill="#ff9ca2"><ellipse cx="21" cy="48.052" rx="5" ry="3"/><ellipse cx="59.033" cy="48.039" rx="5" ry="3"/></g>
   </g>
   <path fill="currentColor" d="m38 45 2 2 2-2Z"/>
   <g fill="#ffe8d3"><rect x="2" y="28" width="12" height="25" rx="6"/><rect x="66" y="28" width="12" height="25" rx="6"/></g>
@@ -248,25 +267,25 @@ body{margin:0;overflow:hidden}
   <path fill="#ffbc32" d="m30 17 9-14 10 14"/>
   <path fill="#ffeab5" d="M24 24Q8 19 14 5l17 13m25 6Q72 19 66 5L49 18"/>
   <rect x="10" y="13" width="60" height="49" rx="23" fill="#b58aff"/>
-  <g fill="white"><circle cx="27" cy="34" r="8"/><circle cx="53" cy="34" r="8"/></g>
+  <g fill="white"><circle cx="27" cy="34" r="8"/><circle cx="53.047" cy="34" r="8"/></g>
   <path d="m20 21 12 5m28-5-12 5M29 34v2m22-2v2" stroke-width="4"/>
-  <ellipse fill="#8652d6" cx="40" cy="50" rx="20" ry="13"/>
+  <ellipse fill="#8652d6" cx="40.050" cy="50.037" rx="20" ry="13"/>
   <path fill="#fff" d="m24 49 4 10 4-10m16 0 4 10 4-10"/>
   <rect fill="#c6a2ff" x="19" y="38" width="42" height="14" rx="7"/>
   <path d="M34 44v1m12-1v1"/>
 </symbol>
 <symbol id="face-frog" viewBox="0 0 80 70">
   <path fill="#83df44" d="M9 41q0-8 5-12A14 14 0 0 1 40 19a14 14 0 0 1 26 10q5 4 5 12c0 30-62 30-62 0Z"/>
-  <g fill="#fff"><circle cx="26" cy="27" r="10"/><circle cx="54" cy="27" r="10"/>
+  <g fill="#fff"><circle cx="26" cy="27" r="10"/><circle cx="54.052" cy="27" r="10"/>
   <path d="M25 13q0-8 9-6 11-9 20 6 0 4-14 4t-15-4Z"/></g>
   <path stroke="#ffb01a" stroke-width="6" d="M38 10h5"/><path stroke-width="7" d="M27 27v1m26-1v1"/>
   <path stroke="#ff997b" stroke-width="5" d="M17 42h5m36 0h5"/><path d="M27 44q13 9 26 0"/>
 </symbol>
 <symbol id="face-capy" viewBox="0 0 80 70">
-  <g fill="#8e5031"><circle cx="18" cy="24" r="8"/><circle cx="62" cy="24" r="8"/></g>
+  <g fill="#8e5031"><circle cx="18" cy="24" r="8"/><circle cx="62.033" cy="24" r="8"/></g>
   <rect x="12" y="19" width="56" height="44" rx="18" fill="#d99055"/>
   <path fill="white" d="M22 23v-6l34-3 1 8Z"/>
-  <circle cx="41" cy="12" r="9" fill="#ff821b"/><path stroke="#127349" d="m44 6 6-3"/>
+  <circle cx="41.046" cy="12" r="9" fill="#ff821b"/><path stroke="#127349" d="m44 6 6-3"/>
   <rect x="26" y="38" width="28" height="22" rx="10" fill="#925536"/>
   <path d="M19 34q5 4 10 0m22 0q5 4 10 0M36 44h1m6 0h1m-4 3v4l-4 3m4-3 4 3"/>
 </symbol>
@@ -356,7 +375,7 @@ body{margin:0;overflow:hidden}
   <path d="M35 26l9 1-4 5h-6z" fill="#41d9ff"/>
 </symbol>
 <g id="ridgeScene">
-            <circle cx="175" cy="38" r="20" fill="#ffac42"/>
+            <circle cx="175.038" cy="38" r="20" fill="#ffac42"/>
             <path fill="#729bbb" d="M45 110 110 49 132 65 164 27 220 82V110"/>
             <path fill="#e8f7ff" d="m111 48-23 22 20-9 7 9 7-6 11 2Zm53-21-30 36 21-11 6 6 7-8 20 13Z"/>
             <path fill="#396884" d="m161 58-35 45-31 7H220V93l-20-21-9 10-15-22-9 11Z"/>
@@ -395,7 +414,7 @@ body{margin:0;overflow:hidden}
 </symbol>
 <symbol id="chapter-timber" viewBox="0 0 72 72">
   <use href="#chapterPatch"/>
-  <circle cx="49" cy="23" r="8" fill="#ffdc47"/>
+  <circle cx="49.033" cy="23" r="8" fill="#ffdc47"/>
   <path d="M16 48L44 21L59 41Q52 55 36 61Z" fill="#255271"/>
   <path fill="#0c493c" stroke="#fff" stroke-width="3" d="M28 14L12 33h6L8 45h17v8h6v-8h17L38 33h6Z"/>
   <path fill="#6af496" d="M28 19L17 32L28 27L39 32ZM22 34l-8 9 14-4 14 4-9-9-5-2Z"/>
@@ -403,7 +422,7 @@ body{margin:0;overflow:hidden}
 </symbol>
 <symbol id="chapter-peak" viewBox="0 0 72 72">
   <use href="#chapterPatch"/>
-  <circle cx="44" cy="25" r="10" fill="#ffdd46"/>
+  <circle cx="44.035" cy="25" r="10" fill="#ffdd46"/>
   <path fill="#124d90" d="M5 47L28 17L40 32L48 25L68 47Z" stroke="#fffde8" stroke-width="3"/>
   <path fill="#b6f3ff" d="M13 39L28 18L41 35L48 26L61 41L46 34L42 39L27 28L22 38Z"/>
   <path fill="#d8feff" d="M31 43L51 35L43 44Z"/>
@@ -691,6 +710,7 @@ body{margin:0;overflow:hidden}
   </section>
 </div>
 <canvas id="routeMap" width="276" height="356" aria-label="前方雪道，绿色为稳线，橙色为技术线，黄色箭头是当前位置" hidden></canvas>
+<canvas id="limitArc" width="440" height="124" aria-hidden="true" hidden></canvas>
 <div id="hud" hidden>
   
   <button id="leaveLesson" hidden>退出试滑</button>
@@ -850,6 +870,7 @@ body{margin:0;overflow:hidden}
         <div class="coach realOnly"><strong>横板刹停</strong>低速直滑时按 <b id="stopKey"></b> 约半秒，板身快横过来时松开，再按住 S。</div>
         <div class="coach simpleOnly"><strong>微调弯度</strong>也可以左右拖动下方的立刃条，离中心越远，立刃角度越大。</div>
       </div>
+      <div class="coach"><strong>脚下弧线</strong>两点越近，越容易摔。顶腿时收腿，外滑时松刃。弧线闪过青色，说明你救回来了。</div>
       <div class="coach ridgeOnly"><strong>转弯控速</strong>平整路段可以直冲。看到堆雪或起伏，提前走 S 弯。滑向越横，减速越明显。冰面轻压刃。</div>
       <div class="coach ridgeOnly realOnly" id="bowlGuide"><strong>连弯练习</strong><span class="desktopHelp">在起点按 B 进入冰碗谷。</span>沿浅青色雪槽滑，提示变绿就换刃。</div>
       <div class="coach" id="wildGuide" hidden><strong>野雪盲盒</strong>点山名选风格或输入六位编号。小公园对准蓝箭头，飞过橙线落地加 160 分。森林里穿过两棵绑橙垫的雪松加 120 分。两种都可以绕开。<span class="desktopHelp">按 R 重滑本山。</span></div>
@@ -883,7 +904,7 @@ body{margin:0;overflow:hidden}
             <path fill="#d4eeff" d="M0 26q13-11 22-4 8-17 25-7 16-8 25 4 12-4 24 3v42H0Z"/>
             <path fill="white" d="M0 41q12-9 22-5 4-9 21-7 4-11 24-5 12-11 29-6v46H0Z"/>
             <path fill="#b5dbf2" d="M0 53q29-14 53-30Q14 56 11 64H0Zm24 11q17-22 38-33L41 51l12-4-22 17Z"/>
-            <g fill="white"><circle cx="12" cy="14" r="3"/><circle cx="24" cy="7" r="1.5"/><circle cx="62" cy="10" r="3"/><circle cx="83" cy="6" r="2"/></g>
+            <g fill="white"><circle cx="12" cy="14" r="3"/><circle cx="24" cy="7" r="1.5"/><circle cx="62.037" cy="10" r="3"/><circle cx="83.048" cy="6" r="2"/></g>
           </svg>
           <div><strong>松雪 / 深粉雪</strong>放平雪板，保留速度。<span class="simpleOnly">板头下沉时<span class="desktopHelp">松开 W</span><span class="phone">停止上推压弯</span>，让板头浮起来。</span><span class="realOnly">重心稍向后移，减轻领滑脚的压力。</span></div>
         </li>
@@ -967,6 +988,7 @@ body{margin:0;overflow:hidden}
       <button id="stance" class="setting">身体朝向 <strong></strong></button>
       <label for="tempo" class="setting">翻刃速度 <input type="range" id="tempo" min="0" max="100" value="100"><b id="tempoValue"></b></label>
       <label for="gain" class="setting">转向力度 <input type="range" id="gain" min="65" max="145" step="5" value="100"><b id="gainValue"></b></label>
+      <small id="rights">© 2026 tagoretan　版权所有，禁止搬运、改包和用于 AI 训练</small>
     </div>
     <div class="actions" id="actions">
       <button id="shareOpen" aria-haspopup="dialog" aria-controls="shareSheet" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg><span>分享战绩</span></button>
@@ -1023,8 +1045,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-b173142bd8d4.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-3e7edaff4e8e.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-95e5343355b8.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-71bd97b4ad34.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
