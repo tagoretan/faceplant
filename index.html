@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-c6b86129dbcb.css">
-<link rel="preload" as="script" href="./game-6aa865fa9697.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-b173142bd8d4.css">
+<link rel="preload" as="script" href="./game-3e7edaff4e8e.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -482,23 +482,12 @@ body{margin:0;overflow:hidden}
         <button id="stanceHome" title="切换单板站姿"><span id="stanceLabel"></span><svg><use href="#swap"/></svg></button>
       </div>
 
-      <button id="firstSlide" hidden aria-keyshortcuts="T">
-        <svg class="art" viewBox="0 0 46 48" aria-hidden="true">
-          <path d="M4 39Q38 43 22 35Q8 28 34 26" fill="none" stroke="#a6eaff" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 5"/>
-          <path d="M33 26 38 4" stroke="white" stroke-width="3" stroke-linecap="round"/>
-          <path d="M37 5 34 19 10 9Z" fill="#d7ff39"/>
-        </svg>
-        <span><strong>第一次滑？</strong><small>跟着旗门练 22 米</small></span>
-        <b>去试滑 <kbd>T</kbd><svg><use href="#fast"/></svg></b>
-      </button>
       <div class="launchRow">
         <button id="start"><span id="launch"></span><kbd>ENTER</kbd><svg><use href="#fast"/></svg></button>
-        <button id="schoolOpen">新手试滑</button>
-        <button id="bowl" class="ridgeOnly realOnly" title="从冰碗谷 526 米处开始练习，不计全程纪录">连弯练习 <kbd>B</kbd></button>
+        <button id="playOpen" aria-haspopup="dialog" aria-controls="playDialog"><svg><use href="#tourGrid"/></svg>雪场玩法</button>
       </div>
       <div class="tourLinks">
         <button id="challengeOpen"><svg><use href="#tourFocus"/></svg>本站挑战 <svg><use href="#tourArrow"/></svg></button>
-        
         <button class="record" id="recordOpen" aria-label="查看个人纪录"><svg><use href="#cup"/></svg><span id="recordTitle">最高分</span> <b id="record">0</b></button>
       </div>
     </div>
@@ -542,6 +531,28 @@ body{margin:0;overflow:hidden}
   </section>
   <div id="tourFlash" aria-hidden="true"></div>
 </div>
+<dialog id="playDialog" aria-labelledby="playTitle">
+  <header><h2 id="playTitle"><i class="stripes"></i>雪场玩法</h2>
+    <div id="playControl" role="group" aria-label="操作模式"><button data-control="simple">简化版</button><button data-control="real">写实版</button></div>
+    <button id="playClose" aria-label="关闭雪场玩法" autofocus>×</button>
+  </header>
+  <div class="playBody">
+    <div class="playMain">
+      <div class="playSolo">
+        <div id="playCover"></div>
+        <button data-play="normal">单人滑行 <svg><use href="#fast"/></svg></button>
+      </div>
+      <div class="playOptions">
+        <div id="playList"></div>
+        <div class="playLearn">
+          <button id="schoolOpen" aria-keyshortcuts="T"><svg><use href="#flag"/></svg>滑雪学校 <kbd>T</kbd><svg><use href="#tourArrow"/></svg></button>
+          <button id="realTurn" hidden>练写实转向</button>
+        </div>
+      </div>
+    </div>
+    <section id="playElsewhere"><h3>换个雪场</h3><div id="playStations"></div></section>
+  </div>
+</dialog>
 <dialog id="saveDialog" aria-labelledby="saveTitle">
   <header>
     <div><small>FACEPLANT　/　SEASON 01</small><h2 id="saveTitle">生涯存档</h2></div>
@@ -639,17 +650,19 @@ body{margin:0;overflow:hidden}
       <button data-mixer aria-label="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
       <button id="schoolBack">回起点</button>
     </div>
+    <button id="introReplay" hidden></button>
     <div id="schoolOptions">
       <div class="schoolModes">
         <button id="schoolSimple"><strong>简化版</strong><small>直接转向 · 轻松上手</small></button>
         <button id="schoolReal"><strong>写实版</strong><small>压刃转弯 · 横板减速</small></button>
       </div>
-      <div class="schoolSelect">从哪一项开始练？</div>
+      <div class="schoolSelect">专项训练 <span id="learnCount"></span></div>
       <div class="schoolUnits">
         <button data-unit="0">转向</button><button data-unit="1">减速</button>
         <button data-unit="2">吸震</button><button data-unit="3">绕障</button>
         <button data-unit="4">雪质</button>
       </div>
+      <div id="drillSelect" role="group" aria-label="选择练习段落"></div>
       <div id="snowChoices" role="group" aria-label="选择练习雪面" hidden>
         <button data-snow="packed">压雪</button>
         <button data-snow="ice">冰面</button>
@@ -663,12 +676,12 @@ body{margin:0;overflow:hidden}
       <div id="playerRow"><span id="playerName"></span><b id="playerValue"></b></div>
     </div>
     <div class="schoolNote" role="status">
-      <strong id="schoolFocus"></strong><div id="schoolTip"></div>
+      <span id="schoolCoach"></span><strong id="schoolFocus"></strong><div id="schoolTip"></div>
     </div>
     <div id="snowReview" hidden></div>
     <div id="snowDecide" hidden><button></button><button></button></div>
     <div id="schoolNext" hidden></div>
-    <p class="schoolReturn">随时从「起点 → 新手试滑」回来，换模式或单练一项。</p>
+    <p class="schoolReturn">从「雪场玩法 → 滑雪学校」回来，随时换模式或单练一项。</p>
     <div class="schoolActions">
       <button id="schoolGo"></button>
       <button id="schoolAgain">重练本段</button>
@@ -743,9 +756,9 @@ body{margin:0;overflow:hidden}
   <button class="icon" id="stop" hidden title="暂停 (Esc)" aria-label="暂停"><svg><use href="#pause"/></svg></button>
 </nav>
 <div id="wipeout" hidden>
-  <canvas id="finishConfetti" aria-hidden="true" hidden></canvas>
   <div id="repeat" hidden>● 慢动作回放</div><div id="slam"><b id="joke"></b><span id="flight"></span><span id="earned" hidden><svg class="stamp"><use id="stampArt"/></svg><span id="stampName"></span></span></div>
 </div>
+<canvas id="finishConfetti" aria-hidden="true" hidden></canvas>
 <div id="retrieve" hidden>
   <div id="express" role="status" hidden></div>
   <button id="fastRescue" aria-keyshortcuts="Space" hidden>快进 <kbd>空格</kbd> »</button>
@@ -907,6 +920,7 @@ body{margin:0;overflow:hidden}
       <span>摔伤部位 <span id="sore"></span></span>
       <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3H8M16 3H21V8M3 16V21H8M16 21H21V16M8 11L13 6Q14 3 16 6Q20 6 18 10L13 15Q11 20 8 17Q3 17 6 13Z"/></svg>看 X 光片</strong>
     </button>
+    <button id="lessonOffer" hidden></button>
     <button id="cpReward" hidden></button>
     <div id="results" hidden></div>
     <div id="settings">
@@ -1009,8 +1023,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-c6b86129dbcb.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-6aa865fa9697.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-b173142bd8d4.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-3e7edaff4e8e.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
