@@ -33,8 +33,8 @@ extract, rewrite or republish the contents of this file.
 <meta property="og:image" content="https://tagoretan.github.io/faceplant/share.jpg">
 <meta property="og:image:alt" content="滑雪全靠脸的北脊野雪道起点">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="style" href="./game-47b6ca018d83.css">
-<link rel="preload" as="script" href="./game-19ab900116b8.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
+<link rel="preload" as="style" href="./game-a97f35f6c766.css">
+<link rel="preload" as="script" href="./game-4ddb416a7494.js"><style>/* The web build can show this before the game's fonts and styles arrive. */
 body{margin:0;overflow:hidden}
 .snow-start{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;
@@ -428,6 +428,7 @@ body{margin:0;overflow:hidden}
   <path fill="#d8feff" d="M31 43L51 35L43 44Z"/>
   <path fill="#ffdc48" d="M36 43l3 6h7l-6 4 2 6-6-4-6 4 2-6-6-4h7Z"/>
 </symbol>
+<symbol id="shuffleHill" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6m-6 4a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></symbol>
 <symbol id="tourView" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></symbol>
 <symbol id="tourGrid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 3h5v5H2zm7.5 0h5v5h-5zM17 3h5v5h-5zM2 10h5v5H2zm7.5 0h5v5h-5zm7.5 0h5v5h-5zM2 17h5v5H2zm7.5 0h5v5h-5zm7.5 0h5v5h-5z"/></symbol>
 <symbol id="tourLock" viewBox="0 0 24 24"><path d="M6.5 11V8a5.5 5.5 0 0 1 11 0v3" stroke-width="3"/><rect x="3" y="10" width="18" height="13" rx="3" fill="currentColor" stroke="none"/><path d="M12 15v3" stroke="#102943" stroke-width="3.5"/></symbol>
@@ -440,9 +441,6 @@ body{margin:0;overflow:hidden}
 <canvas id="world"></canvas><div class="vignette"></div>
 <div id="home">
   <button id="openWardrobe" aria-keyshortcuts="K"><svg aria-hidden="true"><use href="#shirt"/></svg>换装<kbd>K</kbd></button>
-  <button id="motionHome" class="phone" aria-haspopup="dialog" aria-controls="settings">
-    <svg aria-hidden="true"><use href="#tiltPhone"/></svg><span id="motionHomeLabel">开启体感</span>
-  </button>
   <div class="brand"><svg viewBox="-55 -29 110 54"><path fill="currentColor" d="M-55 21L-13 -24L-5 -14L-36 21Z M-27 21L10 -27L53 21H26L9 0L-7 21Z"/><path fill="#ff561b" d="M2 21L10 10L19 21Z"/></svg><i>FACE<span>PLANT</span></i></div>
   <div class="tourHead">
     <button id="tourBack"><svg><use href="#returnIcon"/></svg>返回<kbd>ESC</kbd></button>
@@ -473,6 +471,16 @@ body{margin:0;overflow:hidden}
       <span class="dedication"><span class="ridgeOnly">雪板负责滑，脸负责刹</span><span class="hallOnly">我刹住了，后面那位没刹住</span></span>
     </div>
     <div class="pass">
+      <div class="destination">
+        <button id="tourOpen" aria-controls="courseStrip" aria-expanded="false" aria-keyshortcuts="Space" title="选择雪场 (Space) · 左右切换">
+          <span class="slopeArt" aria-hidden="true"></span>
+          <span class="slopeName" aria-live="polite"><strong id="currentSlope"></strong><small id="slopeDetail"></small></span>
+          <span class="chooseSlope">选雪场<svg aria-hidden="true"><use href="#tourArrow"/></svg></span>
+        </button>
+        <button id="quickReroll" aria-keyshortcuts="N" aria-label="换一座山" title="换一座山 (N)">
+          <svg aria-hidden="true"><use href="#shuffleHill"/></svg>
+        </button>
+      </div>
       <div id="tourInfo">
         <div id="courseLabel" aria-live="polite" aria-atomic="true">
           <span id="courseGrade"></span><strong id="courseName"></strong>
@@ -481,6 +489,7 @@ body{margin:0;overflow:hidden}
         </div>
         <div id="courseMeta"><span id="stageFeature"></span><span><svg><use href="#tourMeasure"/></svg><b id="stageLength"></b></span><span><svg><use href="#tourSlope"/></svg><b id="stagePitch"></b></span></div>
         <div id="courseBlurb"></div>
+        <div id="tourHint"></div>
         <div id="lockNote" hidden><svg><use href="#tourLock"/></svg><span id="lockCopy"></span></div>
       </div>
       <div id="wildInfo" hidden>
@@ -489,16 +498,8 @@ body{margin:0;overflow:hidden}
           <small id="hillStats"></small>
         </button>
         <button id="reroll" aria-keyshortcuts="N" title="随机生成另一座山 (N)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6m-6 4a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg>换一座山
+          <svg aria-hidden="true"><use href="#shuffleHill"/></svg>换一座山
         </button>
-      </div>
-      <div class="choices">
-        <div class="modes" role="group" aria-label="操作模式">
-          <button id="simpleMode" aria-pressed="true">简化版</button>
-          <button id="realMode" aria-pressed="false">写实版</button>
-        </div>
-        <button id="assistHome" aria-pressed="true" title="黄条准备，变绿时轻点收腿或推挡 (G)">滑行辅助<i class="assistSwitch"></i></button>
-        <button id="stanceHome" title="切换单板站姿"><span id="stanceLabel"></span><svg><use href="#swap"/></svg></button>
       </div>
 
       <div class="launchRow">
@@ -512,16 +513,9 @@ body{margin:0;overflow:hidden}
     </div>
   </main>
   <footer id="shelf">
-    <div class="shelfTop">
-      <button id="tourOpen" aria-controls="courseStrip" aria-expanded="false" aria-keyshortcuts="Space"><svg><use href="#tourGrid"/></svg><strong>全部雪场</strong><span id="tourCount"></span><kbd>SPACE</kbd></button>
-      <div id="tourCue"><svg><use href="#flag"/></svg><span id="tourHint"></span></div>
-      <div class="shelfHelp"><kbd>←</kbd><kbd>→</kbd> 切换雪场</div>
-    </div>
     <div id="chapters" role="group" aria-label="按阶段跳转"></div>
     <div class="shelfRow">
-      <button id="tourPrev" aria-label="上一座雪场" aria-keyshortcuts="ArrowLeft"><svg><use href="#tourArrow"/></svg></button>
       <div id="courseStrip" role="group" aria-label="选择雪场"></div>
-      <button id="tourNext" aria-label="下一座雪场" aria-keyshortcuts="ArrowRight"><svg><use href="#tourArrow"/></svg></button>
     </div>
   </footer>
   <section id="scout" aria-label="全程线路预览" hidden>
@@ -775,14 +769,41 @@ body{margin:0;overflow:hidden}
 </div>
 <nav>
   <button id="cpOpen" aria-label="我的生涯" aria-haspopup="dialog" aria-keyshortcuts="P"><svg><use href="#cup"/></svg><span>我的生涯</span> <em id="cpCount">0 ★</em></button>
-  <button id="saveOpen" aria-label="存档" aria-haspopup="dialog" aria-keyshortcuts="V"><svg aria-hidden="true"><use href="#saveDisk"/></svg><span>存档</span></button>
   <button id="album" aria-label="摔跤图鉴"><svg><use href="#book"/></svg><span>摔跤图鉴</span> <b id="count"></b></button>
-  <button class="icon" id="music" data-mixer title="声音设置" aria-label="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg></button>
+  <button id="lobbyOptions" class="icon" title="设置" aria-label="设置" aria-haspopup="dialog" aria-controls="lobbySettings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 4 .6-2h3.8l.6 2 2.1 1.2 2.1-.4 1.9 3.3-1.5 1.7v4.4l1.5 1.7-1.9 3.3-2.1-.4-2.1 1.2-.6 2h-3.8l-.6-2-2.1-1.2-2.1.4-1.9-3.3 1.5-1.7V9.8L3.4 8.1l1.9-3.3 2.1.4Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+  </button>
+  <div id="utilities">
   <button class="icon" id="audio" title="声音开关 (M)" aria-label="声音开关"><svg><use href="#sound"/></svg></button>
-  <button class="icon" id="how" title="操作指南 (H)" aria-label="操作指南"><svg><use href="#help"/></svg></button>
   <button class="icon" id="full" title="全屏 (F)" aria-label="全屏"><svg><use href="#screen"/></svg></button>
+  </div>
   <button class="icon" id="stop" hidden title="暂停 (Esc)" aria-label="暂停"><svg><use href="#pause"/></svg></button>
 </nav>
+<dialog id="lobbySettings" aria-labelledby="lobbyTitle">
+  <header><h2 id="lobbyTitle"><i class="stripes"></i>设置</h2><button id="closeOptions" aria-label="关闭设置" autofocus>×</button></header>
+  <div class="optionBody">
+    <div class="optionMode"><span>滑行模式</span>
+        <div class="modes" role="group" aria-label="操作模式">
+          <button id="simpleMode" aria-pressed="true">简化版</button>
+          <button id="realMode" aria-pressed="false">写实版</button>
+        </div>
+    </div>
+    <div class="optionRow">
+        <button id="assistHome" aria-pressed="true" title="黄条准备，变绿时轻点收腿或推挡 (G)">滑行辅助<i class="assistSwitch"></i></button>
+        <button id="stanceHome" title="切换单板站姿"><span id="stanceLabel"></span><svg><use href="#swap"/></svg></button>
+    </div>
+    <button id="motionHome" aria-haspopup="dialog" aria-controls="settings">
+      <svg aria-hidden="true"><use href="#tuneIcon"/></svg>操控设置<span class="phone" id="motionHomeLabel">开启体感</span><svg aria-hidden="true"><use href="#tourArrow"/></svg>
+    </button>
+    <div class="optionRow" id="soundOptions">
+      <button id="music" data-mixer title="声音设置" aria-label="声音设置" aria-haspopup="dialog"><svg><use href="#notes"/></svg>声音设置</button>
+    </div>
+    <div class="optionRow">
+      <button id="how" title="操作指南 (H)" aria-label="操作指南"><svg><use href="#help"/></svg>操作指南</button>
+      <button id="saveOpen" aria-label="存档" aria-haspopup="dialog" aria-keyshortcuts="V"><svg aria-hidden="true"><use href="#saveDisk"/></svg><span>存档</span></button>
+    </div>
+  </div>
+</dialog>
 <div id="wipeout" hidden>
   <div id="repeat" hidden>● 慢动作回放</div><div id="slam"><b id="joke"></b><span id="flight"></span><span id="earned" hidden><svg class="stamp"><use id="stampArt"/></svg><span id="stampName"></span></span></div>
 </div>
@@ -882,7 +903,7 @@ body{margin:0;overflow:hidden}
       <div class="coach"><strong>脚下弧线</strong>两点越近，越容易摔。顶腿时收腿，外滑时松刃。弧线闪过青色，说明你救回来了。</div>
       <div class="coach ridgeOnly"><strong>转弯控速</strong>平整路段可以直冲。看到堆雪或起伏，提前走 S 弯。滑向越横，减速越明显。冰面轻压刃。</div>
       <div class="coach ridgeOnly realOnly" id="bowlGuide"><strong>连弯练习</strong><span class="desktopHelp">在起点按 B 进入冰碗谷。</span>沿浅青色雪槽滑，提示变绿就换刃。</div>
-      <div class="coach" id="wildGuide" hidden><strong>野雪盲盒</strong>点山名选风格或输入六位编号。小公园对准蓝箭头，飞过橙线落地加 160 分。森林里穿过两棵绑橙垫的雪松加 120 分。两种都可以绕开。<span class="desktopHelp">按 R 重滑本山。</span></div>
+      <div class="coach" id="wildGuide" hidden><strong>野雪盲盒</strong>在「选雪场」里点山名，选风格或输入六位编号。小公园对准蓝箭头，飞过橙线落地加 160 分。森林里穿过两棵绑橙垫的雪松加 120 分。两种都可以绕开。<span class="desktopHelp">按 R 重滑本山。</span></div>
       <div class="coach hallOnly"><strong>避让学员</strong>从横滑学员身后绕过。看到「正后方来人」就转向让开，推挡只能用在前方。</div>
     </section>
     <section id="snowPage" role="tabpanel" aria-labelledby="snowTab" tabindex="0" aria-hidden="true" inert>
@@ -1061,8 +1082,8 @@ body{margin:0;overflow:hidden}
     <a id="shareSave" hidden>下载图片</a>
   </div>
 </dialog>
-<link rel="stylesheet" href="./game-47b6ca018d83.css" onerror="document.getElementById('loading').classList.add('failed','network')">
-<script src="./game-19ab900116b8.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
+<link rel="stylesheet" href="./game-a97f35f6c766.css" onerror="document.getElementById('loading').classList.add('failed','network')">
+<script src="./game-4ddb416a7494.js" onerror="document.getElementById('loading').classList.add('failed','network')"></script></body></html>
 
 <!--
 Google Inc.
